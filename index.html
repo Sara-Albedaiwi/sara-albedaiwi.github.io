@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sara Albedaiwi — Data Analyst Portfolio">
+<title>Sara Albedaiwi | Data Analyst</title>
+<style>
+:root{--bg:#f7f7f5;--surface:#fff;--text:#171717;--muted:#777;--line:#e5e5e2;--accent:#171717;--soft:#efefec;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(247,247,245,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:17px;font-weight:800;letter-spacing:.08em}.navlinks{display:flex;gap:25px;font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:8px;align-items:center}.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 15px;border-radius:999px;font-size:12px;font-weight:700}
+.btn.dark{background:var(--accent);color:white;border-color:var(--accent)}.btn:hover{opacity:.78}
+.hero{padding:105px 0 92px;display:grid;grid-template-columns:1.4fr .6fr;gap:50px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(48px,7vw,88px);line-height:.98;letter-spacing:-.065em;margin:18px 0}
+.lead{font-size:clamp(18px,2vw,22px);color:var(--muted);max-width:650px;line-height:1.45}
+.hero p.body{max-width:590px;color:var(--muted);font-size:15px}
+.hero-card{background:var(--text);color:white;border-radius:24px;padding:28px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.hero-card .big{font-size:54px;font-weight:800;letter-spacing:-.07em}.hero-card small{color:#bdbdbd;letter-spacing:.12em}
+.hero-card .tags{display:flex;flex-wrap:wrap;gap:8px}.tag{border:1px solid #555;border-radius:99px;padding:7px 11px;font-size:11px;color:#eee}
+section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
+h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.05em;line-height:1.05;margin:8px 0}
+.sub{color:var(--muted);max-width:560px;font-size:14px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}.about-note{background:var(--soft);border-radius:var(--radius);padding:28px}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.skill{background:var(--surface);border:1px solid var(--line);padding:19px;border-radius:14px;font-size:14px;font-weight:700}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.project-image{height:230px;background:var(--soft);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.project-image img{width:100%;height:100%;object-fit:cover;display:block}
+.placeholder{color:#999;text-align:center;padding:25px;font-size:13px}.project-body{padding:23px}
+.project-meta{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.project h3{font-size:23px;letter-spacing:-.04em;margin:8px 0}.project p{font-size:13px;color:var(--muted)}
+.project-tools{font-size:11px;font-weight:700;margin-top:18px}
+.experience{display:grid;grid-template-columns:230px 1fr;gap:30px;padding:25px 0;border-top:1px solid var(--line)}
+.contact-box{background:var(--text);color:white;border-radius:24px;padding:42px;display:flex;justify-content:space-between;align-items:end;gap:25px}
+.contact-box p{color:#c6c6c6;max-width:480px}.contact-box .btn{background:white;color:#171717;border-color:white}
+footer{padding:30px 0;color:var(--muted);font-size:11px;display:flex;justify-content:space-between}
+[contenteditable="true"]{outline:2px dashed #aaa;outline-offset:3px;border-radius:3px}
+.edit-only{display:none}.editing .edit-only{display:inline-flex}.editing .upload-label{display:flex}
+.upload-label{display:none;position:absolute;bottom:12px;right:12px;background:#171717;color:white;border-radius:99px;padding:8px 12px;font-size:11px;cursor:pointer}
+.upload-label input{display:none}
+.editor{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--surface);border:1px solid var(--line);box-shadow:0 12px 40px #0002;border-radius:18px;padding:15px;width:250px;display:none}
+.editor.open{display:block}.editor h4{margin:0 0 10px}.editor label{font-size:11px;color:var(--muted);display:block;margin:10px 0 4px}.editor input[type=color]{width:100%;height:35px;border:0;background:none}
+.editor .btn{width:100%;margin-top:8px}.hint{font-size:10px;color:var(--muted);line-height:1.4}
+@media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:70px 0}.hero-card{min-height:210px}.about-grid,.project-grid{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(2,1fr)}.experience{grid-template-columns:1fr;gap:5px}.contact-box{display:block}.contact-box .btn{margin-top:12px}.section-head{display:block}}
+@media print{header,.actions,.editor,.edit-only,.upload-label{display:none!important}body{background:white}.hero{padding:40px 0}section{break-inside:avoid;padding:35px 0}.project-image{height:150px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#home">SARA ALBEDAIWI<span>.</span></a>
+  <nav class="navlinks"><a href="#about" data-en="About" data-ar="نبذة">About</a><a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a><a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a><a href="#experience" data-en="Experience" data-ar="الخبرة">Experience</a><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></nav>
+  <div class="actions"><button class="btn" id="langBtn">العربية</button><button class="btn dark" id="editBtn">Edit website</button></div>
+ </div>
+</header>
+<main>
+<div class="wrap">
+<section class="hero" id="home" style="border:0">
+ <div>
+  <div class="eyebrow" data-en="Information Systems Graduate · Portfolio" data-ar="خريجة نظم المعلومات · ملف الأعمال">Information Systems Graduate · Portfolio</div>
+  <h1 contenteditable="false" data-key="heroTitle">Sara Albedaiwi</h1>
+  <div class="lead" contenteditable="false" data-key="heroRole">Data Analyst</div>
+  <p class="body" contenteditable="false" data-key="heroIntro">Turning data into meaningful insights. I analyze, organize, and visualize data to help communicate findings and support informed decisions.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:25px"><a class="btn dark" href="#projects" data-en="Explore projects ↗" data-ar="استعرض المشاريع ↗">Explore projects ↗</a><a class="btn" href="#contact" data-en="Get in touch" data-ar="تواصل معي">Get in touch</a></div>
+ </div>
+ <div class="hero-card"><small data-en="ANALYTICS · VISUALIZATION · INSIGHTS" data-ar="تحليل · تصور البيانات · رؤى">ANALYTICS · VISUALIZATION · INSIGHTS</small><div class="big">DATA<br>×<br>IMPACT</div><div class="tags"><span class="tag">Power BI</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Excel</span></div></div>
+</section>
+<section id="about">
+ <div class="section-head"><div><div class="eyebrow">01 / ABOUT</div><h2 data-en="A little about me" data-ar="نبذة عني">A little about me</h2></div><div class="sub" data-en="Curiosity, structured thinking, and a practical approach to data." data-ar="الفضول والتفكير المنظم والمنهج العملي في التعامل مع البيانات.">Curiosity, structured thinking, and a practical approach to data.</div></div>
+ <div class="about-grid"><div><p contenteditable="false" data-key="aboutText">I am an Information Systems graduate with an interest in data analytics. I enjoy preparing and exploring datasets, identifying patterns, and presenting findings through clear visualizations and dashboards. I use tools including Power BI, DAX, Python, SQL, and Excel in practical projects.</p></div><div class="about-note"><div class="eyebrow" data-en="MY APPROACH" data-ar="منهجيتي">MY APPROACH</div><h3 data-en="From raw data to clear stories." data-ar="من البيانات الخام إلى رؤى واضحة.">From raw data to clear stories.</h3><p class="sub" data-en="I focus on understanding the data, preparing it carefully, analyzing what matters, and communicating results clearly." data-ar="أركز على فهم البيانات وإعدادها بعناية وتحليل ما يهم وعرض النتائج بوضوح.">I focus on understanding the data, preparing it carefully, analyzing what matters, and communicating results clearly.</p></div></div>
+</section>
+<section id="skills">
+ <div class="section-head"><div><div class="eyebrow">02 / CAPABILITIES</div><h2 data-en="Skills & tools" data-ar="المهارات والأدوات">Skills & tools</h2></div><div class="sub" data-en="Tools and techniques I have used in hands-on projects." data-ar="أدوات وتقنيات استخدمتها في مشاريع تطبيقية.">Tools and techniques I have used in hands-on projects.</div></div>
+ <div class="skill-grid"><div class="skill">Power BI</div><div class="skill">DAX</div><div class="skill">Python</div><div class="skill">SQL</div><div class="skill">Excel</div><div class="skill">Data Cleaning</div><div class="skill">Data Visualization</div><div class="skill">Data Modeling</div><div class="skill">Forecasting</div></div>
+</section>
+<section id="projects">
+ <div class="section-head"><div><div class="eyebrow">03 / SELECTED WORK</div><h2 data-en="Featured projects" data-ar="أبرز المشاريع">Featured projects</h2></div><div class="sub" data-en="A selection of analytical work. Replace the image placeholders with screenshots of your own dashboards." data-ar="مجموعة من الأعمال التحليلية. استبدلي أماكن الصور بلقطات من لوحات المعلومات الخاصة بك.">A selection of analytical work. Replace the image placeholders with screenshots of your own dashboards.</div></div>
+ <div class="project-grid">
+  <article class="project"><div class="project-image" id="img1"><div class="placeholder" data-en="Add your tourism dashboard screenshot" data-ar="أضيفي صورة لوحة معلومات السياحة">Add your tourism dashboard screenshot</div><label class="upload-label">Upload image<input type="file" accept="image/*" data-image="img1"></label></div><div class="project-body"><div class="project-meta">PROJECT 01 · PYTHON / POWER BI</div><h3 contenteditable="false" data-key="p1title">Tourism Data Analysis & Forecasting</h3><p contenteditable="false" data-key="p1desc">An analytical project exploring tourism trends across countries and seasons, with data preparation, visualization, and forecasting components.</p><div class="project-tools">Python · Excel · Power BI · Forecasting</div></div></article>
+  <article class="project"><div class="project-image" id="img2"><div class="placeholder" data-en="Add your retail dashboard screenshot" data-ar="أضيفي صورة لوحة معلومات المبيعات">Add your retail dashboard screenshot</div><label class="upload-label">Upload image<input type="file" accept="image/*" data-image="img2"></label></div><div class="project-body"><div class="project-meta">PROJECT 02 · BUSINESS INTELLIGENCE</div><h3 contenteditable="false" data-key="p2title">Retail Sales Performance Dashboard</h3><p contenteditable="false" data-key="p2desc">A Power BI report designed to monitor sales, orders, average order value, gross margin, year-over-year performance, and target achievement.</p><div class="project-tools">Power BI · DAX · Power Query · Data Modeling</div></div></article>
+  <article class="project"><div class="project-image" id="img3"><div class="placeholder" data-en="Add your program performance dashboard screenshot" data-ar="أضيفي صورة لوحة أداء البرامج">Add your program performance dashboard screenshot</div><label class="upload-label">Upload image<input type="file" accept="image/*" data-image="img3"></label></div><div class="project-body"><div class="project-meta">PROJECT 03 · POWER BI</div><h3 contenteditable="false" data-key="p3title">Programs Performance & Challenges</h3><p contenteditable="false" data-key="p3desc">A dashboard concept for monitoring program performance, risk classifications, risk probability, and challenge status. Update this description to match the final project scope.</p><div class="project-tools">Power BI · DAX · Data Modeling</div></div></article>
+  <article class="project" style="border-style:dashed"><div class="project-image"><div class="placeholder">＋<br><span data-en="Add another project later" data-ar="أضيفي مشروعاً آخر لاحقاً">Add another project later</span></div></div><div class="project-body"><div class="project-meta">MORE WORK</div><h3 data-en="More projects coming" data-ar="المزيد من المشاريع قريباً">More projects coming</h3><p data-en="Duplicate a project card in the HTML file when you are ready to showcase another project." data-ar="يمكنك تكرار بطاقة مشروع في ملف HTML عند رغبتك بإضافة مشروع آخر.">Duplicate a project card in the HTML file when you are ready to showcase another project.</p></div></article>
+ </div>
+</section>
+<section id="experience">
+ <div class="section-head"><div><div class="eyebrow">04 / EXPERIENCE</div><h2 data-en="Experience" data-ar="الخبرة">Experience</h2></div><div class="sub" data-en="Practical learning and professional development." data-ar="التعلم العملي والتطور المهني.">Practical learning and professional development.</div></div>
+ <div class="experience"><div><b>2026</b><div class="project-meta">FEB — SEP</div></div><div><h3 contenteditable="false" data-key="jobTitle">Data Analysis Intern</h3><p contenteditable="false" data-key="jobOrg">Ajja Information Technology</p><p class="sub" contenteditable="false" data-key="jobDesc">Add the verified responsibilities and achievements from your final CV here. Keep this section specific to the work you completed during the internship.</p></div></div>
+</section>
+<section id="education">
+ <div class="section-head"><div><div class="eyebrow">05 / EDUCATION</div><h2 data-en="Education" data-ar="التعليم">Education</h2></div></div>
+ <div class="experience"><div><b>2023</b><div class="project-meta">GRADUATED</div></div><div><h3>Information Systems</h3><p>Princess Nourah bint Abdulrahman University</p><p class="sub" data-en="Bachelor's degree · Update the graduation year if needed." data-ar="درجة البكالوريوس · عدّلي سنة التخرج إذا لزم الأمر.">Bachelor's degree · Update the graduation year if needed.</p></div></div>
+</section>
+<section id="certifications">
+ <div class="section-head"><div><div class="eyebrow">06 / LEARNING</div><h2 data-en="Certifications" data-ar="الشهادات">Certifications</h2></div></div>
+ <div class="about-note"><h3>Data Visualization with Power BI</h3><p class="sub">Ministry of Communications and Information Technology · March 2024</p><p class="hint">Add a certificate image or verification link when available.</p></div>
+</section>
+<section id="contact">
+ <div class="contact-box"><div><div class="eyebrow" style="color:#aaa">07 / CONTACT</div><h2 data-en="Let's connect." data-ar="لنتواصل.">Let's connect.</h2><p data-en="I am interested in data analytics opportunities and projects where I can keep learning and contribute through data." data-ar="أهتم بفرص ومشاريع تحليل البيانات التي تتيح لي مواصلة التعلم وتقديم قيمة من خلال البيانات.">I am interested in data analytics opportunities and projects where I can keep learning and contribute through data.</p><p contenteditable="false" data-key="email">Add your professional email address</p></div><a class="btn" href="mailto:">Email me ↗</a></div>
+</section>
+<footer><span>© 2026 Sara Albedaiwi</span><span>DATA ANALYST PORTFOLIO</span></footer>
+</div>
+</main>
+<div class="editor" id="editor">
+ <h4>Customize design</h4>
+ <label>Background</label><input type="color" id="bgColor" value="#f7f7f5">
+ <label>Text</label><input type="color" id="textColor" value="#171717">
+ <label>Accent</label><input type="color" id="accentColor" value="#171717">
+ <button class="btn" id="saveBtn">Save changes</button>
+ <button class="btn" id="exportBtn">Download updated website</button>
+ <button class="btn" id="printBtn">Print / Save as PDF</button>
+ <p class="hint">Edit Mode: click text to edit it, and use “Upload image” on project cards. Changes are saved in this browser.</p>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let lang='en',editing=false;
+const saved=JSON.parse(localStorage.getItem('saraPortfolio')||'{}');
+function applySaved(){
+ if(saved.text){Object.entries(saved.text).forEach(([k,v])=>{const el=document.querySelector(`[data-key="${k}"]`);if(el)el.innerHTML=v})}
+ if(saved.images){Object.entries(saved.images).forEach(([id,src])=>showImage(id,src))}
+ if(saved.colors){Object.entries(saved.colors).forEach(([k,v])=>document.documentElement.style.setProperty(k,v))}
+}
+function collect(){let text={};$$('[data-key]').forEach(el=>text[el.dataset.key]=el.innerHTML);let images={};['img1','img2','img3'].forEach(id=>{let img=document.querySelector('#'+id+' img');if(img)images[id]=img.src});return {text,images,colors:{'--bg':$('#bgColor').value,'--text':$('#textColor').value,'--accent':$('#accentColor').value}}}
+function showImage(id,src){const box=document.getElementById(id);if(!box)return;let old=box.querySelector('img');if(old)old.remove();let ph=box.querySelector('.placeholder');if(ph)ph.style.display='none';let img=document.createElement('img');img.src=src;box.prepend(img)}
+function setLanguage(next){lang=next;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$$('[data-en][data-ar]').forEach(el=>{el.textContent=el.dataset[lang]});$('#langBtn').textContent=lang==='en'?'العربية':'English';}
+$('#langBtn').onclick=()=>setLanguage(lang==='en'?'ar':'en');
+$('#editBtn').onclick=()=>{editing=!editing;document.body.classList.toggle('editing',editing);$$('[data-key]').forEach(el=>el.contentEditable=editing?'true':'false');$('#editor').classList.toggle('open',editing);$('#editBtn').textContent=editing?'Finish editing':'Edit website'};
+$$('input[data-image]').forEach(inp=>inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>showImage(inp.dataset.image,r.result);r.readAsDataURL(f)});
+$('#saveBtn').onclick=()=>{localStorage.setItem('saraPortfolio',JSON.stringify(collect()));alert('Saved in this browser. Download the updated website to keep a portable copy.')};
+$('#bgColor').oninput=e=>document.documentElement.style.setProperty('--bg',e.target.value);
+$('#textColor').oninput=e=>document.documentElement.style.setProperty('--text',e.target.value);
+$('#accentColor').oninput=e=>document.documentElement.style.setProperty('--accent',e.target.value);
+$('#printBtn').onclick=()=>window.print();
+$('#exportBtn').onclick=()=>{const data=collect();const clone=document.documentElement.cloneNode(true);clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));clone.querySelectorAll('.editor').forEach(el=>el.remove());clone.querySelectorAll('.edit-only').forEach(el=>el.remove());clone.querySelectorAll('.upload-label').forEach(el=>el.remove());clone.querySelectorAll('script').forEach(el=>{if(el.textContent.includes('const $=')){el.textContent=`const initial=${JSON.stringify(data)}; localStorage.setItem('saraPortfolio',JSON.stringify(initial)); location.reload();`}});const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sara-albedaiwi-portfolio.html';a.click();URL.revokeObjectURL(a.href)};
+applySaved();
+</script>
+</body>
+</html>
