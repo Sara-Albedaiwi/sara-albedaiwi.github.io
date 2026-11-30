@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Project details | Sara Albedaiwi Data Analyst Portfolio">
+<title>Project Details | Sara Albedaiwi</title>
+
+<style>
+:root {
+  --bg:#0B132B;
+  --surface:#1C2541;
+  --text:#FFFFFF;
+  --muted:#C7D2E0;
+  --line:#3A506B;
+  --accent:#5BC0BE;
+  --soft:#263653;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.7;
+}
+
+a { color:inherit; text-decoration:none; }
+
+button { font:inherit; cursor:pointer; }
+
+.wrap {
+  width:min(1100px,calc(100% - 40px));
+  margin:auto;
+}
+
+header {
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  background:var(--bg);
+  z-index:10;
+}
+
+nav {
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.logo {
+  font-weight:800;
+  letter-spacing:.08em;
+}
+
+.logo span { color:var(--accent); }
+
+.btn {
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  padding:10px 17px;
+  border-radius:30px;
+  font-size:13px;
+}
+
+.btn.primary {
+  background:var(--accent);
+  color:#0B132B;
+  border-color:var(--accent);
+  font-weight:700;
+}
+
+.hero {
+  padding:75px 0 55px;
+}
+
+.eyebrow {
+  color:var(--accent);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(35px,6vw,65px);
+  line-height:1.1;
+  letter-spacing:-.05em;
+  margin:15px 0;
+}
+
+.lead {
+  color:var(--muted);
+  max-width:750px;
+  font-size:17px;
+}
+
+section {
+  padding:40px 0;
+  border-top:1px solid var(--line);
+}
+
+h2 {
+  font-size:30px;
+  margin:0 0 20px;
+  letter-spacing:-.04em;
+}
+
+p { color:var(--muted); }
+
+.content-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+
+.info-card {
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:25px;
+  border-radius:18px;
+}
+
+.info-card h3 {
+  margin-top:0;
+  color:var(--accent);
+}
+
+.tool-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.tool {
+  background:var(--soft);
+  border:1px solid var(--line);
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:12px;
+  color:var(--accent);
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.gallery figure {
+  margin:0;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+}
+
+.gallery img {
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  display:block;
+  cursor:zoom-in;
+}
+
+.gallery figcaption {
+  padding:13px 16px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.empty {
+  border:1px dashed var(--line);
+  border-radius:16px;
+  padding:35px;
+  text-align:center;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+
+footer {
+  padding:30px 0;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+}
+
+.lightbox {
+  position:fixed;
+  inset:0;
+  background:#000e;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  z-index:50;
+}
+
+.lightbox.open { display:flex; }
+
+.lightbox img {
+  max-width:95%;
+  max-height:90vh;
+  object-fit:contain;
+}
+
+.lightbox button {
+  position:absolute;
+  top:20px;
+  right:25px;
+  background:var(--surface);
+  color:white;
+  border:1px solid var(--line);
+  border-radius:50%;
+  width:42px;
+  height:42px;
+  font-size:22px;
+}
+
+@media(max-width:700px) {
+  .content-grid,.gallery {
+    grid-template-columns:1fr;
+  }
+  .hero { padding:50px 0 35px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="index.html">
+        SARA ALBEDAIWI<span>.</span>
+      </a>
+
+      <div style="display:flex;gap:9px">
+        <button class="btn" id="languageBtn">العربية</button>
+        <a class="btn primary" href="index.html" data-en="Back to Portfolio" data-ar="العودة إلى ملف الأعمال">
+          Back to Portfolio
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow" data-en="PROJECT DETAILS" data-ar="تفاصيل المشروع">
+      PROJECT DETAILS
+    </div>
+
+    <h1 id="projectTitle">Loading project...</h1>
+
+    <p class="lead" id="projectIntro"></p>
+  </div>
+
+  <section>
+    <h2 data-en="Project Overview" data-ar="نظرة عامة على المشروع">
+      Project Overview
+    </h2>
+    <p id="overview"></p>
+  </section>
+
+  <section>
+    <h2 data-en="Project Objectives" data-ar="أهداف المشروع">
+      Project Objectives
+    </h2>
+    <div class="content-grid" id="objectives"></div>
+  </section>
+
+  <section>
+    <h2 data-en="Tools & Technologies" data-ar="الأدوات والتقنيات">
+      Tools & Technologies
+    </h2>
+    <div class="tool-list" id="tools"></div>
+  </section>
+
+  <section>
+    <h2 data-en="Methodology" data-ar="منهجية العمل">
+      Methodology
+    </h2>
+    <div class="content-grid" id="methodology"></div>
+  </section>
+
+  <section>
+    <h2 data-en="Key Insights" data-ar="أبرز النتائج">
+      Key Insights
+    </h2>
+    <div class="content-grid" id="insights"></div>
+  </section>
+
+  <section>
+    <h2 data-en="Dashboard Gallery" data-ar="معرض صور لوحة المعلومات">
+      Dashboard Gallery
+    </h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Sara Albedaiwi · Data Analyst Portfolio
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button id="closeLightbox" aria-label="Close">×</button>
+  <img id="largeImage" src="" alt="Dashboard preview">
+</div>
+
+<script>
+const projects = {
+
+  tourism: {
+    title: {
+      en:"Tourism Data Analysis & Forecasting",
+      ar:"تحليل بيانات السياحة والتنبؤ"
+    },
+    intro:{
+      en:"An analytical project exploring international tourism trends across countries, continents, and seasons.",
+      ar:"مشروع تحليلي لاستكشاف اتجاهات السياحة الدولية عبر الدول والقارات والمواسم."
+    },
+    overview:{
+      en:"The project focuses on preparing tourism data, exploring historical patterns, analyzing seasonal variations, and presenting findings through interactive Power BI dashboards.",
+      ar:"يركز المشروع على إعداد بيانات السياحة واستكشاف الأنماط التاريخية وتحليل الاختلافات الموسمية وعرض النتائج من خلال لوحات معلومات تفاعلية باستخدام Power BI."
+    },
+    objectives:{
+      en:["Explore tourism trends across countries","Compare tourism patterns by continent","Analyze seasonal variations","Explore historical trends and forecasting"],
+      ar:["استكشاف اتجاهات السياحة بين الدول","مقارنة أنماط السياحة حسب القارات","تحليل الاختلافات الموسمية","استكشاف الاتجاهات التاريخية والتنبؤ"]
+    },
+    tools:["Python","Pandas","Excel","Power BI","Data Cleaning","Data Visualization","Forecasting"],
+    methodology:{
+      en:["Data preparation and organization","Exploratory data analysis","Trend and seasonal analysis","Dashboard development and visualization"],
+      ar:["إعداد البيانات وتنظيمها","التحليل الاستكشافي للبيانات","تحليل الاتجاهات والموسمية","تطوير لوحات المعلومات والتصور البصري"]
+    },
+    insights:{
+      en:["Tourism patterns vary across countries and continents","Seasonal variations provide additional context for understanding tourism trends"],
+      ar:["تختلف أنماط السياحة بين الدول والقارات","تساعد الاختلافات الموسمية على فهم اتجاهات السياحة بصورة أعمق"]
+    },
+    images:[]
+  },
+
+  retail:{
+    title:{
+      en:"Retail Sales Performance Dashboard",
+      ar:"لوحة معلومات أداء مبيعات التجزئة"
+    },
+    intro:{
+      en:"A Power BI dashboard designed to monitor sales performance, profitability, orders, and target achievement.",
+      ar:"لوحة معلومات باستخدام Power BI لمتابعة أداء المبيعات والربحية والطلبات وتحقيق المستهدفات."
+    },
+    overview:{
+      en:"An interactive reporting project that brings together key retail performance indicators to support monitoring and comparison across reporting periods.",
+      ar:"مشروع تقارير تفاعلية يجمع مؤشرات أداء مبيعات التجزئة لدعم المتابعة والمقارنة بين الفترات الزمنية."
+    },
+    objectives:{
+      en:["Monitor total sales and orders","Analyze average order value","Evaluate gross margin performance","Compare sales against targets"],
+      ar:["متابعة إجمالي المبيعات والطلبات","تحليل متوسط قيمة الطلب","تقييم هامش الربح الإجمالي","مقارنة المبيعات بالمستهدفات"]
+    },
+    tools:["Power BI","DAX","Power Query","Excel","Data Modeling","Data Visualization"],
+    methodology:{
+      en:["Data transformation using Power Query","Data modeling and relationships","DAX measure development","Interactive dashboard design"],
+      ar:["تحويل البيانات باستخدام Power Query","نمذجة البيانات وإنشاء العلاقات","تطوير مقاييس DAX","تصميم لوحة معلومات تفاعلية"]
+    },
+    insights:{
+      en:["Sales performance can be monitored against targets","Profitability and order indicators provide complementary performance context"],
+      ar:["يمكن متابعة أداء المبيعات مقارنة بالمستهدفات","توفر مؤشرات الربحية والطلبات صورة متكاملة عن الأداء"]
+    },
+    images:[]
+  },
+
+  programs:{
+    title:{
+      en:"Programs Performance & Challenges",
+      ar:"أداء البرامج والتحديات"
+    },
+    intro:{
+      en:"A Power BI dashboard concept for monitoring program performance, risks, and challenges.",
+      ar:"تصور لوحة معلومات باستخدام Power BI لمتابعة أداء البرامج والمخاطر والتحديات."
+    },
+    overview:{
+      en:"The project focuses on presenting program performance alongside risk classifications, probability of occurrence, and challenge status.",
+      ar:"يركز المشروع على عرض أداء البرامج إلى جانب تصنيفات المخاطر واحتمالية حدوثها وحالة التحديات."
+    },
+    objectives:{
+      en:["Monitor program performance","Review risk classifications","Track risk probability","Monitor challenge status"],
+      ar:["متابعة أداء البرامج","مراجعة تصنيفات المخاطر","متابعة احتمالية المخاطر","مراقبة حالة التحديات"]
+    },
+    tools:["Power BI","DAX","Data Modeling","Data Visualization","Excel"],
+    methodology:{
+      en:["Organize program information","Connect related data tables","Create analytical measures","Build monitoring visuals"],
+      ar:["تنظيم بيانات البرامج","ربط جداول البيانات ذات العلاقة","إنشاء المقاييس التحليلية","بناء المرئيات الخاصة بالمتابعة"]
+    },
+    insights:{
+      en:["Program performance and risk indicators can be reviewed together","Risk classifications help organize monitoring priorities"],
+      ar:["يمكن مراجعة أداء البرامج ومؤشرات المخاطر معًا","تساعد تصنيفات المخاطر على تنظيم أولويات المتابعة"]
+    },
+    images:[]
+  }
+
+};
+
+const params = new URLSearchParams(location.search);
+const projectId = params.get("id") || "tourism";
+const project = projects[projectId] || projects.tourism;
+
+let language = localStorage.getItem("portfolioLanguage") || "en";
+
+function renderList(elementId,items) {
+  document.getElementById(elementId).innerHTML =
+    items.map(item=>`<div class="info-card">${item}</div>`).join("");
+}
+
+function renderProject() {
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.getElementById("projectTitle").textContent =
+    project.title[language];
+
+  document.getElementById("projectIntro").textContent =
+    project.intro[language];
+
+  document.getElementById("overview").textContent =
+    project.overview[language];
+
+  document.querySelectorAll("[data-en][data-ar]").forEach(el=>{
+    el.textContent = el.dataset[language];
+  });
+
+  renderList("objectives",project.objectives[language]);
+  renderList("methodology",project.methodology[language]);
+  renderList("insights",project.insights[language]);
+
+  document.getElementById("tools").innerHTML =
+    project.tools.map(tool=>`<span class="tool">${tool}</span>`).join("");
+
+  const gallery = document.getElementById("gallery");
+
+  if(!project.images.length) {
+    gallery.innerHTML = `
+      <div class="empty">
+        ${language==="ar"
+          ?"لم تتم إضافة صور لهذا المشروع بعد."
+          :"No dashboard images have been added yet."}
+      </div>`;
+  } else {
+    gallery.innerHTML = project.images.map(item=>`
+      <figure>
+        <img src="${item.src}" alt="${item.caption}">
+        <figcaption>${item.caption}</figcaption>
+      </figure>
+    `).join("");
+
+    gallery.querySelectorAll("img").forEach(img=>{
+      img.onclick=()=>{
+        document.getElementById("largeImage").src=img.src;
+        document.getElementById("lightbox").classList.add("open");
+      };
+    });
+  }
+
+  document.getElementById("languageBtn").textContent =
+    language==="en"?"العربية":"English";
+
+  document.title = project.title[language]+" | Sara Albedaiwi";
+}
+
+document.getElementById("languageBtn").onclick=()=>{
+  language = language==="en"?"ar":"en";
+  localStorage.setItem("portfolioLanguage",language);
+  renderProject();
+};
+
+document.getElementById("closeLightbox").onclick=()=>{
+  document.getElementById("lightbox").classList.remove("open");
+};
+
+document.getElementById("lightbox").onclick=e=>{
+  if(e.target.id==="lightbox") {
+    e.currentTarget.classList.remove("open");
+  }
+};
+
+renderProject();
+</script>
+
+</body>
+</html>
