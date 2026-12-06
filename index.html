@@ -547,15 +547,15 @@ function applyLanguage() {
 
     // الاسم حسب اللغة
     document.getElementById('heroTitle').textContent =
-        lang === 'ar'
-            ? (siteText.heroTitleAr || 'سارة البدوي')
-            : (siteText.heroTitleEn || 'Sara Albedaiwi');
+    lang === 'ar'
+        ? (siteText.heroTitleAr || 'سارة البدوي')
+        : (siteText.heroTitleEn || siteText.heroTitle || 'Sara Albedaiwi');
 
     // المسمى الوظيفي حسب اللغة
-    document.getElementById('heroRole').textContent =
-        lang === 'ar'
-            ? (siteText.heroRoleAr || 'محللة بيانات')
-            : (siteText.heroRoleEn || 'Data Analyst');
+   document.getElementById('heroRole').textContent =
+    lang === 'ar'
+        ? (siteText.heroRoleAr || 'محللة بيانات')
+        : (siteText.heroRoleEn || siteText.heroRole || 'Data Analyst');
 
     // النص التعريفي
     document.getElementById('heroIntro').textContent =
