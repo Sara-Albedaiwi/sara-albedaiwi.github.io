@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة إدارة البورتفوليو</title>
+
+<style>
+:root{
+  --bg:#0b132b;
+  --panel:#1c2541;
+  --line:#3a506b;
+  --text:#fff;
+  --muted:#c7d2e0;
+  --accent:#5bc0be;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+}
+.wrap{
+  width:min(1100px,calc(100% - 32px));
+  margin:36px auto;
+}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:24px;
+  margin:18px 0;
+}
+h1,h2{margin-top:0}
+label{
+  display:block;
+  margin:14px 0 5px;
+  color:var(--muted);
+}
+input,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#101a33;
+  color:white;
+  font:inherit;
+}
+textarea{
+  min-height:90px;
+  resize:vertical;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.colors{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+input[type=color]{
+  height:48px;
+  padding:4px;
+}
+button,.link{
+  display:inline-block;
+  border:0;
+  border-radius:24px;
+  padding:11px 18px;
+  background:var(--accent);
+  color:#0b132b;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  margin:8px 5px 0 0;
+}
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+.secondary{
+  background:transparent;
+  color:white;
+  border:1px solid var(--line);
+}
+.muted{color:var(--muted)}
+#app{display:none}
+.status{
+  padding:10px 14px;
+  border-radius:9px;
+  background:#101a33;
+  margin-top:12px;
+  white-space:pre-wrap;
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+@media(max-width:700px){
+  .grid,.colors{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<div class="top">
+  <div>
+    <h1>لوحة إدارة البورتفوليو</h1>
+    <p class="muted">إدارة محتوى وتصميم موقع Sara Albedaiwi</p>
+  </div>
+  <a class="link secondary" href="./">عرض موقع الزوار ↗</a>
+</div>
+
+<section id="login" class="panel">
+  <h2>تسجيل الدخول</h2>
+  <p class="muted">الدخول مخصص لحساب الإدارة المعتمد في Supabase فقط.</p>
+
+  <label>البريد الإلكتروني</label>
+  <input id="email" type="email" autocomplete="username">
+
+  <label>كلمة المرور</label>
+  <input id="password" type="password" autocomplete="current-password">
+
+  <button id="loginBtn" type="button">دخول</button>
+
+  <div id="loginStatus" class="status" aria-live="polite"></div>
+</section>
+
+<div id="app">
+
+  <section class="panel">
+    <div class="top">
+      <h2>محتوى الصفحة الرئيسية</h2>
+      <button class="secondary" id="logoutBtn" type="button">تسجيل الخروج</button>
+    </div>
+
+    <p class="muted">
+      عدّلي النصوص باللغتين من الحقول التالية.
+    </p>
+
+    <div class="grid" id="textFields"></div>
+  </section>
+
+  <section class="panel">
+    <h2>ألوان الموقع</h2>
+    <div class="colors" id="colorFields"></div>
+  </section>
+
+  <section class="panel">
+    <button id="saveBtn" type="button">حفظ ونشر التعديلات</button>
+    <button class="secondary" id="reloadBtn" type="button">إعادة تحميل البيانات</button>
+    <div id="saveStatus" class="status" aria-live="polite">
+      التعديلات لا تُنشر إلا بعد الضغط على حفظ.
+    </div>
+  </section>
+
+</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+"use strict";
+
+/* =================================
+   1. SUPABASE CONFIGURATION
+================================= */
+
+const SUPABASE_URL =
+  "https://spgbhuinjvufmcqubwva.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_IqW7Qu9MkGd43_K3UTOk7g_CeJ0tAjW";
+
+const ADMIN_UID =
+  "84e9b382-cf61-49bf-9c11-4caf9affa5a0";
+
+let db = null;
+
+let original = {
+  text: {},
+  theme: {}
+};
+
+let loadedUserId = null;
+
+/* =================================
+   2. PAGE ELEMENTS
+================================= */
+
+const $ = id => document.getElementById(id);
+
+function say(id, message) {
+  $(id).textContent = message;
+}
+
+function setButtonLoading(id, loading, text) {
+  const button = $(id);
+  button.disabled = loading;
+  if (text) button.textContent = text;
+}
+
+/* =================================
+   3. EDITABLE FIELDS
+================================= */
+
+const fields = [
+  ['heroTitle','الاسم الرئيسي'],
+  ['heroRole','المسمى المهني'],
+  ['heroIntro','النبذة الرئيسية'],
+  ['aboutText','نبذة عني'],
+  ['jobTitle','المسمى الوظيفي'],
+  ['jobOrg','جهة التدريب'],
+  ['jobDesc','وصف الخبرة'],
+  ['email','البريد الإلكتروني']
+];
+
+const colors = [
+  ['--bg','الخلفية'],
+  ['--surface','خلفية البطاقات'],
+  ['--text','النص الأساسي'],
+  ['--muted','النص الثانوي'],
+  ['--line','الحدود'],
+  ['--accent','اللون المميز'],
+  ['--soft','الخلفية الناعمة'],
+  ['--header','خلفية الشريط العلوي']
+];
+
+const defaultColors = {
+  bg:'#0B132B',
+  surface:'#1C2541',
+  text:'#FFFFFF',
+  muted:'#C7D2E0',
+  line:'#3A506B',
+  accent:'#5BC0BE',
+  soft:'#263653',
+  header:'#0B132B'
+};
+
+fields.forEach(([key,label]) => {
+  const box = document.createElement('div');
+  const title = document.createElement('label');
+  const input = document.createElement('textarea');
+
+  title.textContent = label;
+  input.id = 'f_' + key;
+
+  box.append(title,input);
+  $('textFields').append(box);
+});
+
+colors.forEach(([key,label]) => {
+  const box = document.createElement('div');
+  const title = document.createElement('label');
+  const input = document.createElement('input');
+
+  title.textContent = label;
+  input.type = 'color';
+  input.id = 'c_' + key.slice(2);
+
+  box.append(title,input);
+  $('colorFields').append(box);
+});
+
+/* =================================
+   4. LOAD CONTENT
+================================= */
+
+async function load() {
+  say('saveStatus','جارٍ تحميل المحتوى...');
+
+  try {
+    const {data,error} = await db
+      .from('site_content')
+      .select('content')
+      .eq('id',1)
+      .maybeSingle();
+
+    if(error) {
+      say('saveStatus','تعذر تحميل البيانات: ' + error.message);
+      return;
+    }
+
+    original = data?.content || {
+      text:{},
+      theme:{}
+    };
+
+    original.text ||= {};
+    original.theme ||= {};
+
+    fields.forEach(([key]) => {
+      $('f_' + key).value =
+        original.text[key] ?? '';
+    });
+
+    colors.forEach(([key]) => {
+      const colorKey = key.slice(2);
+
+      $('c_' + colorKey).value =
+        original.theme[key] ||
+        defaultColors[colorKey];
+    });
+
+    say('saveStatus','تم تحميل الإعدادات بنجاح.');
+
+  } catch(error) {
+    say('saveStatus','حدث خطأ أثناء التحميل: ' + error.message);
+  }
+}
+
+/* =================================
+   5. LOGIN AND ACCESS CONTROL
+================================= */
+
+function showApp(session) {
+
+  const allowed =
+    !!session &&
+    session.user?.id === ADMIN_UID;
+
+  $('login').style.display =
+    allowed ? 'none' : 'block';
+
+  $('app').style.display =
+    allowed ? 'block' : 'none';
+
+  if(!allowed) {
+    loadedUserId = null;
+    return;
+  }
+
+  if(loadedUserId !== session.user.id) {
+    loadedUserId = session.user.id;
+    load();
+  }
+}
+
+async function sessionCheck() {
+  try {
+    const {data,error} = await db.auth.getSession();
+
+    if(error) {
+      say('loginStatus',error.message);
+      return;
+    }
+
+    showApp(data.session);
+
+  } catch(error) {
+    say('loginStatus','تعذر التحقق من الجلسة: ' + error.message);
+  }
+}
+
+$('loginBtn').onclick = async () => {
+
+  say('loginStatus','جارٍ تسجيل الدخول...');
+  setButtonLoading('loginBtn',true,'جارٍ الدخول...');
+
+  try {
+    const {data,error} = await db.auth.signInWithPassword({
+      email:$('email').value.trim(),
+      password:$('password').value
+    });
+
+    if(error) {
+      say('loginStatus','فشل تسجيل الدخول: ' + error.message);
+      return;
+    }
+
+    if(data.user?.id !== ADMIN_UID) {
+      await db.auth.signOut();
+      say('loginStatus','هذا الحساب غير مخوّل لإدارة الموقع.');
+      return;
+    }
+
+    say('loginStatus','تم تسجيل الدخول بنجاح.');
+    showApp(data.session);
+
+  } catch(error) {
+    say('loginStatus','حدث خطأ: ' + error.message);
+
+  } finally {
+    setButtonLoading('loginBtn',false,'دخول');
+  }
+};
+
+/* =================================
+   6. LOGOUT
+================================= */
+
+$('logoutBtn').onclick = async () => {
+  try {
+    const {error} = await db.auth.signOut();
+
+    if(error) {
+      say('saveStatus','تعذر تسجيل الخروج: ' + error.message);
+      return;
+    }
+
+    loadedUserId = null;
+    showApp(null);
+    say('loginStatus','تم تسجيل الخروج.');
+
+  } catch(error) {
+    say('saveStatus',error.message);
+  }
+};
+
+/* =================================
+   7. RELOAD CONTENT
+================================= */
+
+$('reloadBtn').onclick = load;
+
+/* =================================
+   8. SAVE AND PUBLISH
+================================= */
+
+$('saveBtn').onclick = async () => {
+
+  setButtonLoading('saveBtn',true,'جارٍ الحفظ...');
+  say('saveStatus','جارٍ حفظ التعديلات...');
+
+  try {
+
+    const text = {...original.text};
+    const theme = {...original.theme};
+
+    fields.forEach(([key]) => {
+      text[key] = $('f_' + key).value;
+    });
+
+    colors.forEach(([key]) => {
+      theme[key] = $('c_' + key.slice(2)).value;
+    });
+
+    const content = {
+      ...original,
+      text,
+      theme
+    };
+
+    const {error} = await db
+      .from('site_content')
+      .upsert({
+        id:1,
+        content,
+        updated_at:new Date().toISOString()
+      });
+
+    if(error) {
+      say('saveStatus','لم يتم الحفظ: ' + error.message);
+      return;
+    }
+
+    original = content;
+
+    say(
+      'saveStatus',
+      'تم حفظ التعديلات في Supabase بنجاح. يمكنك تحديث موقع الزوار لرؤية التغييرات.'
+    );
+
+  } catch(error) {
+    say('saveStatus','حدث خطأ أثناء الحفظ: ' + error.message);
+
+  } finally {
+    setButtonLoading('saveBtn',false,'حفظ ونشر التعديلات');
+  }
+};
+
+/* =================================
+   9. INITIALIZE SUPABASE
+================================= */
+
+function initializeApp() {
+
+  if(!window.supabase) {
+    say(
+      'loginStatus',
+      'تعذر تحميل مكتبة Supabase. تأكدي من الاتصال بالإنترنت ثم أعيدي تحميل الصفحة.'
+    );
+    $('loginBtn').disabled = true;
+    return;
+  }
+
+  try {
+
+    db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    db.auth.onAuthStateChange((event,session) => {
+      if(event === 'SIGNED_OUT') {
+        loadedUserId = null;
+      }
+      showApp(session);
+    });
+
+    sessionCheck();
+
+  } catch(error) {
+
+    say('loginStatus','خطأ في إعداد Supabase: ' + error.message);
+    $('loginBtn').disabled = true;
+
+  }
+}
+
+initializeApp();
+
+</script>
+</body>
+</html>
