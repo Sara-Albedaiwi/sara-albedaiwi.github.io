@@ -696,112 +696,386 @@ body.admin-locked header,body.admin-locked main,body.admin-locked footer{visibil
 
 </div>
 </main>
-
 <script>
-const $=s=>document.querySelector(s);
-const $$=s=>document.querySelectorAll(s);
-let lang=localStorage.getItem('portfolioLanguage')||'en';
-const SUPABASE_URL='https://spgbhuinjvufmcqubwva.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_IqW7Qu9MkGd43_K3UTOk7g_CeJ0tAjW';
-const defaults={'--bg':'#0B132B','--surface':'#1C2541','--text':'#FFFFFF','--muted':'#C7D2E0','--line':'#3A506B','--accent':'#5BC0BE','--soft':'#263653','--header':'#0B132B'};
-function setLanguage(next){lang=next;localStorage.setItem('portfolioLanguage',lang);document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$$('[data-en][data-ar]').forEach(el=>el.textContent=el.dataset[lang]);$('#langBtn').textContent=lang==='en'?'العربية':'English';if(window.supabaseClient){loadPublishedProjects();loadSiteContent();}}
-$('#langBtn').onclick=()=>setLanguage(lang==='en'?'ar':'en');
-function applySiteContent(payload){
- if(!payload)return;
- const text=payload.text||{};
- document.querySelectorAll('[data-key]').forEach(el=>{
-   const key=el.dataset.key;
-   const value=(lang==='ar' && text[key+'_ar']!==undefined) ? text[key+'_ar'] : (text[key+'_en']!==undefined ? text[key+'_en'] : text[key]);
-   if(value!==undefined && value!==null) el.textContent=String(value);
- });
- const colors=payload.theme||{};
- Object.entries(colors).forEach(([key,value])=>{if(defaults[key]&&/^#[0-9a-f]{6}$/i.test(value))document.documentElement.style.setProperty(key,value);});
- if(text.email){const mail=document.querySelector('#contact a[href^=\"mailto:\"]');if(mail)mail.href='mailto:'+String(text.email).trim();}
- if(Array.isArray(payload.skills)){
-   const grid=document.getElementById('skillGrid');
-   if(grid)grid.innerHTML=payload.skills.map(s=>`<div class=\"skill\">${escapeProjectText(s)}</div>`).join('');
- }
-}
-let supabaseClient;
-let currentSiteContent=null;
-async function loadSiteContent(){if(!supabaseClient)return;const {data,error}=await supabaseClient.from('site_content').select('content').eq('id',1).maybeSingle();if(!error&&data){currentSiteContent=data.content;applySiteContent(data.content);}}
-/* SUPABASE: public read-only project listing */
-const supabaseScript = document.createElement('script');
-supabaseScript.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-supabaseScript.onload = () => { supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY); window.supabaseClient=supabaseClient; loadSiteContent(); loadPublishedProjects(); supabaseClient.channel('public-portfolio-updates').on('postgres_changes',{event:'*',schema:'public',table:'site_content',filter:'id=eq.1'},payload=>{if(payload.new?.content){currentSiteContent=payload.new.content;applySiteContent(payload.new.content);}}).on('postgres_changes',{event:'*',schema:'public',table:'projects'},()=>loadPublishedProjects()).on('postgres_changes',{event:'*',schema:'public',table:'project_images'},()=>loadPublishedProjects()).subscribe(); };
-supabaseScript.onerror = () => showProjectMessage('تعذر تحميل مكتبة عرض المشاريع. حدّثي الصفحة لاحقاً.', 'Unable to load the projects library. Please refresh later.');
-document.head.appendChild(supabaseScript);
+(function () {
+  const SUPABASE_URL = 'https://spgbhuinjvufmcqubwva.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_IqW7Qu9MkGd43_K3UTOk7g_CeJ0tAjW';
+  const OWNER_ID = '84e9b382-cf61-49bf-9c11-4caf9affa5a0';
 
-function showProjectMessage(ar, en) {
-  const box = document.getElementById('supabaseProjects');
-  if (box) box.innerHTML = `<div class="project" style="grid-column:1/-1;padding:28px;text-align:center;color:var(--muted)">${lang === 'ar' ? ar : en}</div>`;
-}
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-function publicProjectImage(path) {
-  if (!path) return '';
-  const clean = String(path).split('/').map(encodeURIComponent).join('/');
-  return `${SUPABASE_URL}/storage/v1/object/public/project-images/${clean}`;
-}
+  const $ = id => document.getElementById(id);
 
-async function loadPublishedProjects() {
-  const box = document.getElementById('supabaseProjects');
-  if (!box || !window.supabase) return;
-  const client = supabaseClient || window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  const { data: projects, error } = await client
-    .from('projects')
-    .select('id, slug, title_en, title_ar, description_en, description_ar, tools_en, tools_ar, created_at')
-    .eq('is_published', true)
-    .order('created_at', { ascending: false });
+  const manager = $('projectImagesManager');
+  const status = $('imageManagerStatus');
+  const picker = $('projectPicker');
 
-  if (error) {
-    console.error('Supabase projects error:', error);
-    showProjectMessage('تعذر تحميل المشاريع حالياً. تحققي من إعدادات Supabase.', 'Projects could not be loaded. Please check the Supabase settings.');
-    return;
-  }
-  if (!projects || projects.length === 0) {
-    showProjectMessage('لا توجد مشاريع منشورة حالياً.', 'There are no published projects yet.');
-    return;
+  let authorized = false;
+  let currentImages = [];
+
+  function message(text) {
+    status.textContent = text;
   }
 
-  const ids = projects.map(project => project.id);
-  const { data: images, error: imagesError } = await client
-    .from('project_images')
-    .select('project_id, storage_path, alt_en, alt_ar, display_order')
-    .in('project_id', ids)
-    .order('display_order', { ascending: true });
-  if (imagesError) console.warn('Supabase project images error:', imagesError);
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[c]);
+  }
 
-  const imagesByProject = {};
-  (images || []).forEach(image => {
-    (imagesByProject[image.project_id] ||= []).push(image);
+  function imageURL(path) {
+    return SUPABASE_URL +
+      '/storage/v1/object/public/project-images/' +
+      String(path).split('/').map(encodeURIComponent).join('/');
+  }
+
+  async function checkOwner() {
+    const { data, error } = await db.auth.getSession();
+
+    authorized =
+      !error &&
+      data.session?.user?.id === OWNER_ID;
+
+    return authorized;
+  }
+
+  async function loadImages() {
+    if (!authorized) return;
+
+    const projectId = picker.value;
+
+    if (!projectId) {
+      currentImages = [];
+      manager.innerHTML =
+        '<p class="hint">اختاري مشروعًا من القائمة بالأعلى.</p>';
+      $('deleteProjectBtn').disabled = true;
+      return;
+    }
+
+    manager.innerHTML = '<p class="hint">جارٍ تحميل الصور...</p>';
+    message('');
+
+    const { data, error } = await db
+      .from('project_images')
+      .select('id, project_id, storage_path, alt_en, alt_ar, display_order')
+      .eq('project_id', projectId)
+      .order('display_order', { ascending: true });
+
+    if (error) {
+      manager.innerHTML = '';
+      message('تعذر تحميل الصور: ' + error.message);
+      return;
+    }
+
+    currentImages = data || [];
+    $('deleteProjectBtn').disabled = false;
+
+    renderImages();
+  }
+
+  function renderImages() {
+    if (!currentImages.length) {
+      manager.innerHTML =
+        '<p class="hint">لا توجد صور مضافة لهذا المشروع حتى الآن.</p>';
+      return;
+    }
+
+    manager.innerHTML = currentImages.map((img, index) => `
+      <div class="manage-image"
+        style="
+          display:flex;
+          gap:10px;
+          align-items:center;
+          padding:10px;
+          margin:10px 0;
+          border:1px solid var(--line);
+          border-radius:12px;
+          background:var(--soft);
+        ">
+
+        <img
+          src="${imageURL(img.storage_path)}"
+          alt="${escapeHTML(img.alt_en || '')}"
+          style="
+            width:90px;
+            height:65px;
+            object-fit:cover;
+            border-radius:8px;
+          "
+        >
+
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12px;font-weight:700">
+            الصورة ${index + 1}
+          </div>
+
+          <div class="hint" style="overflow-wrap:anywhere">
+            ${escapeHTML(img.storage_path.split('/').pop())}
+          </div>
+
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button type="button"
+              data-action="up"
+              data-id="${escapeHTML(img.id)}"
+              ${index === 0 ? 'disabled' : ''}>
+              ↑
+            </button>
+
+            <button type="button"
+              data-action="down"
+              data-id="${escapeHTML(img.id)}"
+              ${index === currentImages.length - 1 ? 'disabled' : ''}>
+              ↓
+            </button>
+
+            <button type="button"
+              data-action="delete"
+              data-id="${escapeHTML(img.id)}"
+              style="background:#a83245;color:white">
+              حذف الصورة
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function saveOrder() {
+    for (let i = 0; i < currentImages.length; i++) {
+      const { error } = await db
+        .from('project_images')
+        .update({ display_order: i })
+        .eq('id', currentImages[i].id);
+
+      if (error) throw error;
+    }
+  }
+
+  async function moveImage(id, direction) {
+    const index = currentImages.findIndex(img => img.id === id);
+
+    if (index < 0) return;
+
+    const target = index + direction;
+
+    if (target < 0 || target >= currentImages.length) return;
+
+    const reordered = [...currentImages];
+
+    [reordered[index], reordered[target]] =
+      [reordered[target], reordered[index]];
+
+    currentImages = reordered;
+
+    try {
+      message('جارٍ تحديث ترتيب الصور...');
+      await saveOrder();
+      renderImages();
+      message('تم تحديث ترتيب الصور.');
+    } catch (error) {
+      message('تعذر تحديث الترتيب: ' + error.message);
+      await loadImages();
+    }
+  }
+
+  async function deleteImage(id) {
+    const img = currentImages.find(item => item.id === id);
+
+    if (!img) return;
+
+    if (!confirm('هل أنت متأكدة من حذف هذه الصورة نهائيًا؟')) return;
+
+    message('جارٍ حذف الصورة...');
+
+    const { error: storageError } = await db
+      .storage
+      .from('project-images')
+      .remove([img.storage_path]);
+
+    if (storageError) {
+      message('تعذر حذف ملف الصورة: ' + storageError.message);
+      return;
+    }
+
+    const { error: rowError } = await db
+      .from('project_images')
+      .delete()
+      .eq('id', id);
+
+    if (rowError) {
+      message('حُذف ملف الصورة لكن تعذر حذف سجلها: ' + rowError.message);
+      return;
+    }
+
+    await loadImages();
+    message('تم حذف الصورة.');
+  }
+
+  manager.addEventListener('click', async event => {
+    const button = event.target.closest('button[data-action]');
+
+    if (!button) return;
+
+    const id = button.dataset.id;
+    const action = button.dataset.action;
+
+    button.disabled = true;
+
+    try {
+      if (action === 'up') {
+        await moveImage(id, -1);
+      } else if (action === 'down') {
+        await moveImage(id, 1);
+      } else if (action === 'delete') {
+        await deleteImage(id);
+      }
+    } finally {
+      button.disabled = false;
+    }
   });
 
-  box.innerHTML = projects.map((project, index) => {
-    const title = lang === 'ar' ? (project.title_ar || project.title_en) : (project.title_en || project.title_ar);
-    const description = lang === 'ar' ? (project.description_ar || project.description_en) : (project.description_en || project.description_ar);
-    const tools = lang === 'ar' ? (project.tools_ar || project.tools_en) : (project.tools_en || project.tools_ar);
-    const firstImage = (imagesByProject[project.id] || [])[0];
-    const imageMarkup = firstImage
-      ? `<img src="${publicProjectImage(firstImage.storage_path)}" alt="${escapeProjectText(lang === 'ar' ? (firstImage.alt_ar || title) : (firstImage.alt_en || title))}" loading="lazy">`
-      : `<div class="placeholder">${lang === 'ar' ? 'لم تتم إضافة صورة بعد' : 'No preview image yet'}</div>`;
-    const toolText = Array.isArray(tools) ? tools.join(' · ') : (tools || '');
-    return `<article class="project">
-      <a class="project-image" href="project.html?slug=${encodeURIComponent(project.slug)}">${imageMarkup}</a>
-      <div class="project-body">
-        <div class="project-meta">PROJECT ${String(index + 1).padStart(2, '0')}</div>
-        <a href="project.html?slug=${encodeURIComponent(project.slug)}" class="project-link"><h3>${escapeProjectText(title)}</h3></a>
-        <p>${escapeProjectText(description || '')}</p>
-        <div class="project-tools">${escapeProjectText(toolText)}</div>
-      </div>
-    </article>`;
-  }).join('');
-}
+  $('deleteProjectBtn').addEventListener('click', async () => {
+    if (!authorized) {
+      message('يجب تسجيل الدخول بحساب المالك.');
+      return;
+    }
 
-function escapeProjectText(value) {
-  return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-}
+    const projectId = picker.value;
 
+    if (!projectId) {
+      message('اختاري مشروعًا أولًا.');
+      return;
+    }
 
+    const project = projectsForDelete();
+
+    if (!confirm(
+      'سيتم حذف المشروع وصوره نهائيًا. هل تريدين المتابعة؟'
+    )) return;
+
+    const button = $('deleteProjectBtn');
+    button.disabled = true;
+
+    try {
+      message('جارٍ تحميل صور المشروع...');
+
+      const { data: images, error: readError } = await db
+        .from('project_images')
+        .select('id, storage_path')
+        .eq('project_id', projectId);
+
+      if (readError) throw readError;
+
+      const paths = (images || []).map(img => img.storage_path);
+
+      if (paths.length) {
+        message('جارٍ حذف ملفات الصور...');
+
+        const { error: storageError } = await db
+          .storage
+          .from('project-images')
+          .remove(paths);
+
+        if (storageError) throw storageError;
+      }
+
+      const { error: imagesError } = await db
+        .from('project_images')
+        .delete()
+        .eq('project_id', projectId);
+
+      if (imagesError) throw imagesError;
+
+      const { error: projectError } = await db
+        .from('projects')
+        .delete()
+        .eq('id', projectId);
+
+      if (projectError) throw projectError;
+
+      picker.value = '';
+
+      $('pSlug').value = '';
+      $('pTitleEn').value = '';
+      $('pTitleAr').value = '';
+      $('pDescEn').value = '';
+      $('pDescAr').value = '';
+      $('pOverviewEn').value = '';
+      $('pOverviewAr').value = '';
+      $('pObjectivesEn').value = '';
+      $('pObjectivesAr').value = '';
+      $('pMethodologyEn').value = '';
+      $('pMethodologyAr').value = '';
+      $('pInsightsEn').value = '';
+      $('pInsightsAr').value = '';
+      $('pToolsEn').value = '';
+      $('pToolsAr').value = '';
+      $('pImages').value = '';
+
+      await loadProjectsForManager();
+
+      manager.innerHTML =
+        '<p class="hint">تم حذف المشروع.</p>';
+
+      currentImages = [];
+
+      message('تم حذف المشروع وصوره بنجاح.');
+
+      if (window.supabaseClient) {
+        loadPublishedProjects();
+      }
+
+    } catch (error) {
+      message('تعذر حذف المشروع: ' + error.message);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  function projectsForDelete() {
+    return picker.value;
+  }
+
+  async function loadProjectsForManager() {
+    const { data, error } = await db
+      .from('projects')
+      .select('id, title_en, title_ar, slug, is_published, created_at')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    const selected = picker.value;
+
+    picker.innerHTML =
+      '<option value="">مشروع جديد</option>' +
+      (data || []).map(project => `
+        <option value="${escapeHTML(project.id)}">
+          ${escapeHTML(project.title_en || project.slug)}
+          ${project.is_published ? '' : ' — غير منشور'}
+        </option>
+      `).join('');
+
+    if ((data || []).some(p => p.id === selected)) {
+      picker.value = selected;
+    }
+  }
+
+  picker.addEventListener('change', loadImages);
+
+  checkOwner().then(ok => {
+    if (ok) {
+      loadImages();
+    } else {
+      manager.innerHTML =
+        '<p class="hint">سجّلي الدخول بحساب الإدارة لإدارة الصور.</p>';
+    }
+  });
+
+})();
 </script>
 
 
