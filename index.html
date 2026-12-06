@@ -289,16 +289,51 @@ $('#langBtn').addEventListener('click',()=>setLanguage(language==='en'?'ar':'en'
 
 function applySiteContent(payload){
  if(!payload)return;
+
  siteContent=payload;
+
+ // تطبيق النصوص الثابتة حسب اللغة المختارة
+ document.querySelectorAll('[data-en][data-ar]').forEach(el=>{
+  el.textContent=el.dataset[language] || el.dataset.en || '';
+ });
+
+ // تطبيق النصوص المحفوظة في Supabase
  const text=payload.text||{};
 
  document.querySelectorAll('[data-key]').forEach(el=>{
   const key=el.dataset.key;
-  const value=language==='ar'
-   ?(text[key+'_ar']??text[key+'_en']??text[key])
-   :(text[key+'_en']??text[key]??text[key+'_ar']);
-  if(value!==undefined&&value!==null)el.textContent=String(value);
+
+  const savedText=language==='ar'
+   ? (text[key+'_ar'] || el.dataset.ar || text[key+'_en'] || text[key])
+   : (text[key+'_en'] || text[key] || el.dataset.en);
+
+  if(savedText!==undefined && savedText!==null){
+   el.textContent=String(savedText);
+  }
  });
+
+ // تطبيق ألوان الموقع
+ Object.entries(payload.theme||{}).forEach(([key,value])=>{
+  if(DEFAULT_THEME[key] && /^#[0-9a-f]{6}$/i.test(value)){
+   document.documentElement.style.setProperty(key,value);
+  }
+ });
+
+ const email=text.email_en||text.email||'';
+ $('#emailLink').href=email.trim()?'mailto:'+email.trim():'mailto:';
+
+ // المهارات
+ if(Array.isArray(payload.skills)){
+  $('#skillGrid').innerHTML=payload.skills.map(skill=>
+   `<div class="skill">${escapeHTML(skill)}</div>`
+  ).join('');
+ }
+
+ // الشهادات
+ renderCertifications(
+  Array.isArray(payload.certifications)?payload.certifications:[]
+ );
+}
 
  Object.entries(payload.theme||{}).forEach(([key,value])=>{
   if(DEFAULT_THEME[key]&&/^#[0-9a-f]{6}$/i.test(value)){
