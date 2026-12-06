@@ -533,7 +533,46 @@ const seedCertificates=[
 ].map(x=>({title_en:x[0],title_ar:x[1],issuer_en:x[2],issuer_ar:x[3],description_en:'',description_ar:''}));
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function tr(en,ar){return lang==='ar'?ar:en;}
-function applyLanguage(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en][data-ar]').forEach(el=>{el.textContent=el.dataset[lang];});document.getElementById('langBtn').textContent=lang==='en'?'العربية':'English';document.getElementById('heroIntro').textContent=lang==='ar'?(siteText.heroIntroAr||'أنا خريجة نظم معلومات ولدي اهتمام بتحليل البيانات. أستخدم أدوات تحليل البيانات وتصويرها بصريًا لاستكشاف المعلومات واكتشاف الأنماط وعرض النتائج المفيدة.'):(siteText.heroIntroEn||'I am an Information Systems graduate interested in data analytics. I use data analysis and visualization tools to explore information, identify patterns, and communicate useful findings.');document.getElementById('aboutText').textContent=lang==='ar'?(siteText.aboutTextAr||'أنا خريجة نظم معلومات ولدي اهتمام بمجال تحليل البيانات. أستمتع باستكشاف مجموعات البيانات واكتشاف الأنماط وعرض النتائج من خلال تصورات مرئية ولوحات معلومات واضحة. أستخدم Power BI وDAX وPython وSQL وExcel في مشاريعي العملية.'):(siteText.aboutTextEn||'I am an Information Systems graduate with an interest in data analytics. I enjoy exploring datasets, identifying patterns, and presenting findings through clear visualizations and dashboards. I use Power BI, DAX, Python, SQL, and Excel in practical projects.');document.getElementById('heroTitle').textContent=siteText.heroTitle||'Sara Albedaiwi';document.getElementById('heroRole').textContent=siteText.heroRole||'Data Analyst';renderExperiences(window.siteContent?.experiences||seedExperiences);renderCertificates(window.siteContent?.certifications||seedCertificates);}
+function applyLanguage() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    // ترجمة العناصر الثابتة
+    document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+        el.textContent = el.dataset[lang];
+    });
+
+    document.getElementById('langBtn').textContent =
+        lang === 'en' ? 'العربية' : 'English';
+
+    // الاسم حسب اللغة
+    document.getElementById('heroTitle').textContent =
+        lang === 'ar'
+            ? (siteText.heroTitleAr || 'سارة البدوي')
+            : (siteText.heroTitleEn || 'Sara Albedaiwi');
+
+    // المسمى الوظيفي حسب اللغة
+    document.getElementById('heroRole').textContent =
+        lang === 'ar'
+            ? (siteText.heroRoleAr || 'محللة بيانات')
+            : (siteText.heroRoleEn || 'Data Analyst');
+
+    // النص التعريفي
+    document.getElementById('heroIntro').textContent =
+        lang === 'ar'
+            ? (siteText.heroIntroAr || 'أنا خريجة نظم معلومات ولدي اهتمام بتحليل البيانات. أستخدم أدوات تحليل البيانات وتصويرها بصريًا لاستكشاف المعلومات واكتشاف الأنماط وعرض النتائج المفيدة.')
+            : (siteText.heroIntroEn || 'I am an Information Systems graduate interested in data analytics. I use data analysis and visualization tools to explore information, identify patterns, and communicate useful findings.');
+
+    // نبذة عني
+    document.getElementById('aboutText').textContent =
+        lang === 'ar'
+            ? (siteText.aboutTextAr || 'أنا خريجة نظم معلومات ولدي اهتمام بمجال تحليل البيانات. أستمتع باستكشاف مجموعات البيانات واكتشاف الأنماط وعرض النتائج من خلال تصورات مرئية ولوحات معلومات واضحة. أستخدم Power BI وDAX وPython وSQL وExcel في مشاريعي العملية.')
+            : (siteText.aboutTextEn || 'I am an Information Systems graduate with an interest in data analytics. I enjoy exploring datasets, identifying patterns, and presenting findings through clear visualizations and dashboards. I use Power BI, DAX, Python, SQL, and Excel in practical projects.');
+
+    // تحديث الخبرات والشهادات
+    renderExperiences(window.siteContent?.experiences || seedExperiences);
+    renderCertificates(window.siteContent?.certifications || seedCertificates);
+};document.querySelectorAll('[data-en][data-ar]').forEach(el=>{el.textContent=el.dataset[lang];});document.getElementById('langBtn').textContent=lang==='en'?'العربية':'English';document.getElementById('heroIntro').textContent=lang==='ar'?(siteText.heroIntroAr||'أنا خريجة نظم معلومات ولدي اهتمام بتحليل البيانات. أستخدم أدوات تحليل البيانات وتصويرها بصريًا لاستكشاف المعلومات واكتشاف الأنماط وعرض النتائج المفيدة.'):(siteText.heroIntroEn||'I am an Information Systems graduate interested in data analytics. I use data analysis and visualization tools to explore information, identify patterns, and communicate useful findings.');document.getElementById('aboutText').textContent=lang==='ar'?(siteText.aboutTextAr||'أنا خريجة نظم معلومات ولدي اهتمام بمجال تحليل البيانات. أستمتع باستكشاف مجموعات البيانات واكتشاف الأنماط وعرض النتائج من خلال تصورات مرئية ولوحات معلومات واضحة. أستخدم Power BI وDAX وPython وSQL وExcel في مشاريعي العملية.'):(siteText.aboutTextEn||'I am an Information Systems graduate with an interest in data analytics. I enjoy exploring datasets, identifying patterns, and presenting findings through clear visualizations and dashboards. I use Power BI, DAX, Python, SQL, and Excel in practical projects.');document.getElementById('heroTitle').textContent=siteText.heroTitle||'Sara Albedaiwi';document.getElementById('heroRole').textContent=siteText.heroRole||'Data Analyst';renderExperiences(window.siteContent?.experiences||seedExperiences);renderCertificates(window.siteContent?.certifications||seedCertificates);}
 document.getElementById('langBtn').onclick=()=>{lang=lang==='en'?'ar':'en';localStorage.setItem('portfolioLanguage',lang);applyLanguage();if(db)loadProjects();};
 function renderExperiences(items){const el=document.getElementById('experienceList');el.innerHTML=(items||[]).map(x=>`<article class="experience"><div><b>${esc(tr(x.date_en,x.date_ar))}</b><div class="project-meta">${esc(tr(x.location_en,x.location_ar))}</div></div><div><h3>${esc(tr(x.title_en,x.title_ar))}</h3><p>${esc(tr(x.company_en,x.company_ar))}</p><ul>${(tr(x.description_en,x.description_ar)||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></article>`).join('');}
 function renderCertificates(items){document.getElementById('certificationList').innerHTML=(items||[]).map(x=>`<article class="about-note"><h3>${esc(tr(x.title_en,x.title_ar))}</h3><p class="sub">${esc(tr(x.issuer_en,x.issuer_ar))}</p>${tr(x.description_en,x.description_ar)?`<p>${esc(tr(x.description_en,x.description_ar))}</p>`:''}</article>`).join('');}
