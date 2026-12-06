@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Project details | Sara Albedaiwi Data Analyst Portfolio">
+<title>Project Details | Sara Albedaiwi</title>
+
+<style>
+:root {
+  --bg:#0B132B;
+  --surface:#1C2541;
+  --text:#FFFFFF;
+  --muted:#C7D2E0;
+  --line:#3A506B;
+  --accent:#5BC0BE;
+  --soft:#263653;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.7;
+}
+
+a { color:inherit; text-decoration:none; }
+
+button { font:inherit; cursor:pointer; }
+
+.wrap {
+  width:min(1100px,calc(100% - 40px));
+  margin:auto;
+}
+
+header {
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  background:var(--bg);
+  z-index:10;
+}
+
+nav {
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.logo {
+  font-weight:800;
+  letter-spacing:.08em;
+}
+
+.logo span { color:var(--accent); }
+
+.btn {
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  padding:10px 17px;
+  border-radius:30px;
+  font-size:13px;
+}
+
+.btn.primary {
+  background:var(--accent);
+  color:#0B132B;
+  border-color:var(--accent);
+  font-weight:700;
+}
+
+.hero {
+  padding:75px 0 55px;
+}
+
+.eyebrow {
+  color:var(--accent);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(35px,6vw,65px);
+  line-height:1.1;
+  letter-spacing:-.05em;
+  margin:15px 0;
+}
+
+.lead {
+  color:var(--muted);
+  max-width:750px;
+  font-size:17px;
+}
+
+section {
+  padding:40px 0;
+  border-top:1px solid var(--line);
+}
+
+h2 {
+  font-size:30px;
+  margin:0 0 20px;
+  letter-spacing:-.04em;
+}
+
+p { color:var(--muted); }
+
+.content-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+
+.info-card {
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:25px;
+  border-radius:18px;
+}
+
+.info-card h3 {
+  margin-top:0;
+  color:var(--accent);
+}
+
+.tool-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.tool {
+  background:var(--soft);
+  border:1px solid var(--line);
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:12px;
+  color:var(--accent);
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.gallery figure {
+  margin:0;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+}
+
+.gallery img {
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  display:block;
+  cursor:zoom-in;
+}
+
+.gallery figcaption {
+  padding:13px 16px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.empty {
+  border:1px dashed var(--line);
+  border-radius:16px;
+  padding:35px;
+  text-align:center;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+
+footer {
+  padding:30px 0;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+}
+
+.lightbox {
+  position:fixed;
+  inset:0;
+  background:#000e;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  z-index:50;
+}
+
+.lightbox.open { display:flex; }
+
+.lightbox img {
+  max-width:95%;
+  max-height:90vh;
+  object-fit:contain;
+}
+
+.lightbox button {
+  position:absolute;
+  top:20px;
+  right:25px;
+  background:var(--surface);
+  color:white;
+  border:1px solid var(--line);
+  border-radius:50%;
+  width:42px;
+  height:42px;
+  font-size:22px;
+}
+
+@media(max-width:700px) {
+  .content-grid,.gallery {
+    grid-template-columns:1fr;
+  }
+  .hero { padding:50px 0 35px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="index.html">
+        SARA ALBEDAIWI<span>.</span>
+      </a>
+
+      <div style="display:flex;gap:9px">
+        <button class="btn" id="languageBtn">العربية</button>
+        <a class="btn primary" href="index.html" data-en="Back to Portfolio" data-ar="العودة إلى ملف الأعمال">
+          Back to Portfolio
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow" data-en="PROJECT DETAILS" data-ar="تفاصيل المشروع">
+      PROJECT DETAILS
+    </div>
+
+    <h1 id="projectTitle">Loading project...</h1>
+
+    <p class="lead" id="projectIntro"></p>
+  </div>
+
+  <section>
+    <h2 data-en="Project Overview" data-ar="نظرة عامة على المشروع">
+      Project Overview
+    </h2>
+    <p id="overview"></p>
+  </section>
+
+  <section>
+    <h2 data-en="Project Objectives" data-ar="أهداف المشروع">
+      Project Objectives
+    </h2>
+    <div class="content-grid" id="objectives"></div>
+  </section>
+
+  <section>
+    <h2 data-en="Tools & Technologies" data-ar="الأدوات والتقنيات">
+      Tools & Technologies
+    </h2>
+    <div class="tool-list" id="tools"></div>
+  </section>
+
+  <section>
+    <h2 data-en="Methodology" data-ar="منهجية العمل">
+      Methodology
+    </h2>
+    <div class="content-grid" id="methodology"></div>
+  </section>
+
+  <section>
+    <h2 data-en="Key Insights" data-ar="أبرز النتائج">
+      Key Insights
+    </h2>
+    <div class="content-grid" id="insights"></div>
+  </section>
+
+  <section>
+    <h2 data-en="Dashboard Gallery" data-ar="معرض صور لوحة المعلومات">
+      Dashboard Gallery
+    </h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Sara Albedaiwi · Data Analyst Portfolio
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button id="closeLightbox" aria-label="Close">×</button>
+  <img id="largeImage" src="" alt="Dashboard preview">
+</div>
+
+<script>
+const SUPABASE_URL = 'https://spgbhuinjvufmcqubwva.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_IqW7Qu9MkGd43_K3UTOk7g_CeJ0tAjW';
+const params = new URLSearchParams(location.search);
+const projectSlug = params.get('slug') || params.get('id') || '';
+let language = localStorage.getItem('portfolioLanguage') || 'en';
+let supabaseClient;
+function applySharedTheme(content){const theme=content?.theme||{};Object.entries(theme).forEach(([key,value])=>{if(['--bg','--surface','--text','--muted','--line','--accent','--soft','--header'].includes(key)&&/^#[0-9a-f]{6}$/i.test(value))document.documentElement.style.setProperty(key,value);});}
+async function loadSharedTheme(){const {data,error}=await supabaseClient.from('site_content').select('content').eq('id',1).maybeSingle();if(!error&&data)applySharedTheme(data.content);}
+
+function safeText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function publicImageUrl(path) {
+  const clean = String(path || '').split('/').map(encodeURIComponent).join('/');
+  return `${SUPABASE_URL}/storage/v1/object/public/project-images/${clean}`;
+}
+function asItems(value) {
+  if (Array.isArray(value)) return value.filter(Boolean);
+  if (typeof value === 'string' && value.trim()) return value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  return [];
+}
+function localized(project, field) {
+  const preferred = project[`${field}_${language}`];
+  const fallback = project[`${field}_${language === 'ar' ? 'en' : 'ar'}`];
+  return preferred || fallback || '';
+}
+function renderList(elementId, items) {
+  const element = document.getElementById(elementId);
+  element.innerHTML = items.length
+    ? items.map(item => `<div class="info-card">${safeText(item)}</div>`).join('')
+    : `<div class="empty">${language === 'ar' ? 'لم تتم إضافة معلومات بعد.' : 'No information has been added yet.'}</div>`;
+}
+function renderProject(project, images) {
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-en][data-ar]').forEach(el => { el.textContent = el.dataset[language]; });
+  const title = localized(project, 'title');
+  document.getElementById('projectTitle').textContent = title;
+  document.getElementById('projectIntro').textContent = localized(project, 'description');
+  document.getElementById('overview').textContent = localized(project, 'overview');
+  renderList('objectives', asItems(localized(project, 'objectives')));
+  renderList('methodology', asItems(localized(project, 'methodology')));
+  renderList('insights', asItems(localized(project, 'insights')));
+
+  const tools = asItems(localized(project, 'tools'));
+  document.getElementById('tools').innerHTML = tools.length
+    ? tools.map(tool => `<span class="tool">${safeText(tool)}</span>`).join('')
+    : `<span class="empty">${language === 'ar' ? 'لم تتم إضافة أدوات بعد.' : 'No tools added yet.'}</span>`;
+
+  const gallery = document.getElementById('gallery');
+  if (!images.length) {
+    gallery.innerHTML = `<div class="empty">${language === 'ar' ? 'لم تتم إضافة صور لهذا المشروع بعد.' : 'No dashboard images have been added yet.'}</div>`;
+  } else {
+    gallery.innerHTML = images.map(item => {
+      const caption = language === 'ar' ? (item.alt_ar || item.alt_en || title) : (item.alt_en || item.alt_ar || title);
+      return `<figure><img src="${publicImageUrl(item.storage_path)}" alt="${safeText(caption)}" loading="lazy"><figcaption>${safeText(caption)}</figcaption></figure>`;
+    }).join('');
+    gallery.querySelectorAll('img').forEach(img => {
+      img.onclick = () => {
+        document.getElementById('largeImage').src = img.src;
+        document.getElementById('lightbox').classList.add('open');
+      };
+    });
+  }
+  document.getElementById('languageBtn').textContent = language === 'en' ? 'العربية' : 'English';
+  document.title = title + ' | Sara Albedaiwi';
+}
+async function loadProject() {
+  if (!projectSlug) {
+    showProjectError('لم يتم تحديد المشروع.', 'No project was specified.');
+    return;
+  }
+  const { data: project, error } = await supabaseClient
+    .from('projects')
+    .select('id, slug, title_en, title_ar, description_en, description_ar, overview_en, overview_ar, objectives_en, objectives_ar, methodology_en, methodology_ar, insights_en, insights_ar, tools_en, tools_ar')
+    .eq('slug', projectSlug)
+    .eq('is_published', true)
+    .maybeSingle();
+  if (error || !project) {
+    console.error('Project loading error:', error);
+    showProjectError('لم يتم العثور على المشروع أو أنه غير منشور.', 'This project was not found or is not published.');
+    return;
+  }
+  const { data: images, error: imagesError } = await supabaseClient
+    .from('project_images')
+    .select('storage_path, alt_en, alt_ar, display_order')
+    .eq('project_id', project.id)
+    .order('display_order', { ascending: true });
+  if (imagesError) console.warn('Project images loading error:', imagesError);
+  renderProject(project, images || []);
+}
+function showProjectError(ar, en) {
+  document.getElementById('projectTitle').textContent = language === 'ar' ? ar : en;
+  document.getElementById('projectIntro').textContent = '';
+}
+
+document.getElementById('languageBtn').onclick = () => {
+  language = language === 'en' ? 'ar' : 'en';
+  localStorage.setItem('portfolioLanguage', language);
+  if (supabaseClient) loadProject();
+};
+document.getElementById('closeLightbox').onclick = () => document.getElementById('lightbox').classList.remove('open');
+document.getElementById('lightbox').onclick = event => {
+  if (event.target.id === 'lightbox') event.currentTarget.classList.remove('open');
+};
+
+const supabaseScript = document.createElement('script');
+supabaseScript.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+supabaseScript.onload = () => {
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  loadSharedTheme();
+  loadProject();
+  supabaseClient.channel('project-page-theme').on('postgres_changes',{event:'*',schema:'public',table:'site_content',filter:'id=eq.1'},payload=>{
+    if(payload.new?.content) applySharedTheme(payload.new.content);
+  }).subscribe();
+};
+supabaseScript.onerror = () => showProjectError('تعذر تحميل مكتبة الاتصال.', 'Unable to load the connection library.');
+document.head.appendChild(supabaseScript);
+
+</script>
+
+</body>
+</html>
