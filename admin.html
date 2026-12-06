@@ -9,7 +9,34 @@
 <section class="panel editor-section" id="tab-certificates"><div class="top"><h2>الشهادات والدورات</h2><button id="newCertificate">إضافة شهادة أو دورة</button></div><div id="certificateList"></div><div id="certificateForm" class="item" style="display:none"><input type="hidden" id="certificateIndex"><div class="grid"><div><label>اسم الشهادة (English)</label><input id="cTitleEn"></div><div><label>اسم الشهادة (العربية)</label><input id="cTitleAr"></div><div><label>الجهة (English)</label><input id="cIssuerEn"></div><div><label>الجهة (العربية)</label><input id="cIssuerAr"></div><div><label>الوصف (English)</label><textarea id="cDescEn"></textarea></div><div><label>الوصف (العربية)</label><textarea id="cDescAr"></textarea></div></div><button id="saveCertificate">حفظ الشهادة</button><button class="secondary" id="cancelCertificate">إلغاء</button></div></section>
 <section class="panel editor-section" id="tab-colors"><h2>ألوان الموقع</h2><div class="grid" id="colorInputs"></div><button id="saveColors">حفظ الألوان</button></section><div id="saveStatus" class="status"></div></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-'use strict';const SUPABASE_URL='https://spgbhuinjvufmcqubwva.supabase.co',KEY='sb_publishable_IqW7Qu9MkGd43_K3UTOk7g_CeJ0tAjW',OWNER='84e9b382-cf61-49bf-9c11-4caf9affa5a0',BUCKET='project-images';let content={text:{},theme:{},experiences:[],certifications:[]},projects=[];const $=id=>document.getElementById(id);const say=(id,t)=>$(id).textContent=t;let db=null;try{if(!window.supabase?.createClient)throw new Error('مكتبة Supabase لم تُحمّل. حدّثي الصفحة وتأكدي من الاتصال بالإنترنت.');db=window.supabase.createClient(SUPABASE_URL,KEY);}catch(initError){say('loginStatus','تعذر تهيئة اتصال Supabase: '+initError.message);$('loginBtn').disabled=true;}const lines=v=>String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const csv=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
+'use strict';let db = null;
+
+try {
+    const supabaseUrl = new window.URL(
+        'https://spgbhuinjvufmcqubwva.supabase.co'
+    ).href;
+
+    const supabaseKey =
+        'sb_publishable_IqW7Qu9MkGd43_K3UTOk7g_CeJ0tAjW';
+
+    if (!window.supabase || !window.supabase.createClient) {
+        throw new Error('مكتبة Supabase غير محمّلة');
+    }
+
+    db = window.supabase.createClient(
+        supabaseUrl,
+        supabaseKey
+    );
+
+    console.log('Supabase initialized successfully');
+
+} catch (error) {
+    console.error('Supabase initialization error:', error);
+    document.getElementById('loginStatus').textContent =
+        'تعذر الاتصال بـ Supabase: ' + error.message;
+
+    document.getElementById('loginBtn').disabled = true;
+},OWNER='84e9b382-cf61-49bf-9c11-4caf9affa5a0',BUCKET='project-images';let content={text:{},theme:{},experiences:[],certifications:[]},projects=[];const $=id=>document.getElementById(id);const say=(id,t)=>$(id).textContent=t;let db=null;try{if(!window.supabase?.createClient)throw new Error('مكتبة Supabase لم تُحمّل. حدّثي الصفحة وتأكدي من الاتصال بالإنترنت.');db=window.supabase.createClient(SUPABASE_URL,KEY);}catch(initError){say('loginStatus','تعذر تهيئة اتصال Supabase: '+initError.message);$('loginBtn').disabled=true;}const lines=v=>String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const csv=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
 const defaults={bg:'#0B132B',surface:'#1C2541',text:'#FFFFFF',muted:'#C7D2E0',line:'#3A506B',accent:'#5BC0BE',soft:'#263653',header:'#0B132B'};for(const [k,v] of Object.entries(defaults))$('colorInputs').insertAdjacentHTML('beforeend',`<div><label>${k}</label><input type="color" id="color_${k}" value="${v}"></div>`);
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.editor-section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+b.dataset.tab));});
 function defaultExperiences(){return [
