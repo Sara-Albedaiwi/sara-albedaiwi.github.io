@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sara Albedaiwi — Data Analyst Portfolio">
+<title>Sara Albedaiwi | Data Analyst</title>
+<style>
+/* Project Title Links */
+.project-link {
+    color: inherit;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+.project-link:hover { color: var(--accent); }
+:root{
+  --bg:#0B132B;
+  --surface:#1C2541;
+  --text:#FFFFFF;
+  --muted:#C7D2E0;
+  --line:#3A506B;
+  --accent:#5BC0BE;
+  --soft:#263653;
+  --header:#0B132B;
+  --radius:18px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
+  transition:background .25s,color .25s;
+}
+
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+
+.wrap{
+  width:min(1120px,calc(100% - 40px));
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--header);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px);
+}
+
+.nav{
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo{
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+
+.logo span{color:var(--accent)}
+
+.navlinks{
+  display:flex;
+  gap:25px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.navlinks a:hover{color:var(--accent)}
+
+.actions{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+/* BUTTONS */
+
+.btn{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  padding:10px 15px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.btn.dark{
+  background:var(--accent);
+  color:#0B132B;
+  border-color:var(--accent);
+}
+
+.btn:hover{opacity:.8}
+
+/* HERO */
+
+.hero{
+  padding:105px 0 92px;
+  display:grid;
+  grid-template-columns:1.4fr .6fr;
+  gap:50px;
+  align-items:center;
+}
+
+.eyebrow{
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:700;
+}
+
+h1{
+  font-size:clamp(48px,7vw,88px);
+  line-height:.98;
+  letter-spacing:-.065em;
+  margin:18px 0;
+}
+
+.lead{
+  font-size:clamp(18px,2vw,22px);
+  color:var(--muted);
+  max-width:650px;
+  line-height:1.45;
+}
+
+.hero p.body{
+  max-width:590px;
+  color:var(--muted);
+  font-size:15px;
+}
+
+.hero-card{
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:28px;
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.hero-card .big{
+  white-space:pre-line;
+  font-size:54px;
+  font-weight:800;
+  letter-spacing:-.07em;
+}
+
+.hero-card small{
+  color:var(--muted);
+  letter-spacing:.12em;
+}
+
+.hero-card .tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.tag{
+  border:1px solid var(--line);
+  border-radius:99px;
+  padding:7px 11px;
+  font-size:11px;
+  color:var(--accent);
+}
+
+/* SECTIONS */
+
+section{
+  padding:76px 0;
+  border-top:1px solid var(--line);
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:32px;
+}
+
+h2{
+  font-size:clamp(32px,4vw,48px);
+  letter-spacing:-.05em;
+  line-height:1.05;
+  margin:8px 0;
+}
+
+.sub{
+  color:var(--muted);
+  max-width:560px;
+  font-size:14px;
+}
+
+/* ABOUT */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+.about-note{
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:28px;
+}
+
+/* SKILLS */
+
+.skill-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.skill{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:19px;
+  border-radius:14px;
+  font-size:14px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.skill:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+  transform:translateY(-2px);
+}
+
+/* PROJECTS */
+
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.project{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:.2s;
+}
+
+.project:hover{border-color:var(--accent)}
+
+.project-image{
+  height:230px;
+  background:var(--soft);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.project-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.placeholder{
+  color:var(--muted);
+  text-align:center;
+  padding:25px;
+  font-size:13px;
+}
+
+.project-body{padding:23px}
+
+.project-meta{
+  font-size:10px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:700;
+}
+
+.project h3{
+  font-size:23px;
+  letter-spacing:-.04em;
+  margin:8px 0;
+}
+
+.project p{
+  font-size:13px;
+  color:var(--muted);
+}
+
+.project-tools{
+  font-size:11px;
+  font-weight:700;
+  margin-top:18px;
+  color:var(--accent);
+}
+
+/* EXPERIENCE */
+
+.experience{
+  display:grid;
+  grid-template-columns:230px 1fr;
+  gap:30px;
+  padding:25px 0;
+  border-top:1px solid var(--line);
+}
+
+/* CONTACT */
+
+.contact-box{
+  background:var(--surface);
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:24px;
+  padding:42px;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+}
+
+.contact-box p{
+  color:var(--muted);
+  max-width:480px;
+}
+
+.contact-box .btn{
+  background:var(--accent);
+  color:#0B132B;
+  border-color:var(--accent);
+}
+
+/* FOOTER */
+
+footer{
+  padding:30px 0;
+  color:var(--muted);
+  font-size:11px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+
+/* EDIT MODE */
+
+[contenteditable="true"]{
+  outline:2px dashed var(--accent);
+  outline-offset:3px;
+  border-radius:3px;
+}
+
+.edit-only{display:none}
+.editing .edit-only{display:inline-flex}
+.editing .upload-label{display:flex}
+
+.upload-label{
+  display:none;
+  position:absolute;
+  bottom:12px;
+  right:12px;
+  background:var(--accent);
+  color:#0B132B;
+  border-radius:99px;
+  padding:8px 12px;
+  font-size:11px;
+  cursor:pointer;
+  z-index:2;
+}
+
+.upload-label input{display:none}
+
+/* COLOR EDITOR */
+
+.editor{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:40;
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--line);
+  box-shadow:0 12px 40px #0005;
+  border-radius:18px;
+  padding:18px;
+  width:270px;
+  max-height:80vh;
+  overflow-y:auto;
+  display:none;
+}
+
+.editor.open{display:block}
+
+.editor h4{
+  margin:0 0 12px;
+  font-size:16px;
+}
+
+.editor label{
+  font-size:11px;
+  color:var(--muted);
+  display:block;
+  margin:11px 0 4px;
+}
+
+.editor input[type=color]{
+  width:100%;
+  height:35px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--soft);
+  padding:3px;
+  cursor:pointer;
+}
+
+.editor .btn{
+  width:100%;
+  margin-top:9px;
+}
+
+.hint{
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:760px){
+  .navlinks{display:none}
+  .hero{
+    grid-template-columns:1fr;
+    padding:70px 0;
+  }
+  .hero-card{min-height:210px}
+  .about-grid,.project-grid{grid-template-columns:1fr}
+  .skill-grid{grid-template-columns:repeat(2,1fr)}
+  .experience{
+    grid-template-columns:1fr;
+    gap:5px;
+  }
+  .contact-box{display:block}
+  .contact-box .btn{margin-top:12px}
+  .section-head{display:block}
+}
+
+@media print{
+  header,.actions,.editor,.edit-only,.upload-label{
+    display:none!important;
+  }
+  body{
+    background:white;
+    color:#171717;
+  }
+  .hero{padding:40px 0}
+  section{
+    break-inside:avoid;
+    padding:35px 0;
+  }
+  .project-image{height:150px}
+}
+</style>
+</head>
+
+<body>
+<header><div class="wrap nav">
+ <a class="logo" href="#home">SARA ALBEDAIWI<span>.</span></a>
+ <nav class="navlinks">
+  <a href="#about" data-en="About" data-ar="نبذة عني">About</a><a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a><a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a><a href="#experience" data-en="Experience" data-ar="الخبرات">Experience</a><a href="#education" data-en="Education" data-ar="التعليم">Education</a><a href="#certifications" data-en="Certificates" data-ar="الشهادات">Certificates</a><a href="#contact" data-en="Contact" data-ar="التواصل">Contact</a>
+ </nav><div class="actions"><button class="btn" id="langBtn" type="button">العربية</button></div>
+</div></header>
+<main><div class="wrap">
+<section class="hero" id="home" style="border:0"><div>
+ <div class="eyebrow" data-en="Information Systems Graduate · Portfolio" data-ar="خريجة نظم المعلومات · معرض الأعمال">Information Systems Graduate · Portfolio</div>
+ <h1 id="heroTitle">Sara Albedaiwi</h1><div class="lead" id="heroRole">Data Analyst</div>
+ <p class="body" id="heroIntro">I am an Information Systems graduate interested in data analytics. I use data analysis and visualization tools to explore information, identify patterns, and communicate useful findings.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:25px"><a class="btn dark" href="#projects" data-en="Explore projects ↗" data-ar="استعرضي المشاريع ↗">Explore projects ↗</a><a class="btn" href="#contact" data-en="Get in touch" data-ar="تواصلي معي">Get in touch</a></div>
+</div><div class="hero-card"><small data-en="ANALYTICS · VISUALIZATION · INSIGHTS" data-ar="تحليل البيانات · التصور المرئي · الرؤى">ANALYTICS · VISUALIZATION · INSIGHTS</small><div class="big" data-en="DATA
+×
+IMPACT" data-ar="البيانات
+×
+التأثير">DATA<br>×<br>IMPACT</div><div class="tags"><span class="tag">Power BI</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Excel</span></div></div></section>
+<section id="about"><div class="section-head"><div><div class="eyebrow" data-en="01 / ABOUT" data-ar="01 / نبذة عني">01 / ABOUT</div><h2 data-en="A little about me" data-ar="نبذة عني">A little about me</h2></div><div class="sub" data-en="Curiosity, structured thinking, and a practical approach to data." data-ar="الفضول والتفكير المنظم والمنهج العملي في التعامل مع البيانات.">Curiosity, structured thinking, and a practical approach to data.</div></div>
+<div class="about-grid"><div><p id="aboutText">I am an Information Systems graduate with an interest in data analytics. I enjoy preparing and exploring datasets, identifying patterns, and presenting findings through clear visualizations and dashboards. I use tools including Power BI, DAX, Python, SQL, and Excel in practical projects.</p></div><div class="about-note"><div class="eyebrow" data-en="MY APPROACH" data-ar="منهجيتي">MY APPROACH</div><h3 data-en="From data to clear insights." data-ar="من البيانات إلى رؤى واضحة.">From data to clear insights.</h3><p class="sub" data-en="I focus on understanding data, analyzing relevant information, and communicating findings clearly." data-ar="أركز على فهم البيانات وتحليل المعلومات ذات الصلة وعرض النتائج بوضوح.">I focus on understanding data, analyzing relevant information, and communicating findings clearly.</p></div></div></section>
+<section id="skills"><div class="section-head"><div><div class="eyebrow" data-en="02 / CAPABILITIES" data-ar="02 / المهارات">02 / CAPABILITIES</div><h2 data-en="Skills & tools" data-ar="المهارات والأدوات">Skills & tools</h2></div><div class="sub" data-en="Tools and techniques used in practical projects." data-ar="أدوات وتقنيات استخدمتها في مشاريع تطبيقية.">Tools and techniques used in practical projects.</div></div><div class="skill-grid"><div class="skill">Power BI</div><div class="skill">DAX</div><div class="skill">Python</div><div class="skill">SQL</div><div class="skill">Microsoft Excel</div><div class="skill" data-en="Data Cleaning" data-ar="تنظيف البيانات">Data Cleaning</div><div class="skill" data-en="Data Visualization" data-ar="تصور البيانات">Data Visualization</div><div class="skill" data-en="Data Modeling" data-ar="نمذجة البيانات">Data Modeling</div><div class="skill" data-en="Forecasting" data-ar="التنبؤ">Forecasting</div></div></section>
+<section id="projects"><div class="section-head"><div><div class="eyebrow" data-en="03 / SELECTED WORK" data-ar="03 / المشاريع المختارة">03 / SELECTED WORK</div><h2 data-en="Featured projects" data-ar="أبرز المشاريع">Featured projects</h2></div><div class="sub" data-en="A selection of data analysis and visualization projects." data-ar="مجموعة من مشاريع تحليل البيانات وتصويرها بصريًا.">A selection of data analysis and visualization projects.</div></div><div class="project-grid" id="supabaseProjects"><div class="project" style="grid-column:1/-1;padding:28px;text-align:center;color:var(--muted)">Loading projects...</div></div></section>
+<section id="experience"><div class="section-head"><div><div class="eyebrow" data-en="04 / EXPERIENCE" data-ar="04 / الخبرات">04 / EXPERIENCE</div><h2 data-en="Professional experience" data-ar="الخبرات المهنية">Professional experience</h2></div><div class="sub" data-en="Professional roles and practical experience." data-ar="الخبرات العملية والمهنية.">Professional roles and practical experience.</div></div><div id="experienceList"></div></section>
+<section id="education"><div class="section-head"><div><div class="eyebrow" data-en="05 / EDUCATION" data-ar="05 / التعليم">05 / EDUCATION</div><h2 data-en="Education" data-ar="التعليم">Education</h2></div></div><div class="experience"><div><b>Sep 2018 – Mar 2023</b><div class="project-meta" data-en="BACHELOR'S DEGREE" data-ar="درجة البكالوريوس">BACHELOR'S DEGREE</div></div><div><h3 data-en="Bachelor of Information Systems" data-ar="بكالوريوس نظم المعلومات">Bachelor of Information Systems</h3><p data-en="Princess Nourah bint Abdulrahman University" data-ar="جامعة الأميرة نورة بنت عبدالرحمن">Princess Nourah bint Abdulrahman University</p></div></div></section>
+<section id="certifications"><div class="section-head"><div><div class="eyebrow" data-en="06 / LEARNING" data-ar="06 / التعلم والتطوير">06 / LEARNING</div><h2 data-en="Certificates & courses" data-ar="الشهادات والدورات">Certificates & courses</h2></div></div><div id="certificationList" class="about-grid"></div></section>
+<section id="contact"><div class="contact-box"><div><div class="eyebrow" data-en="07 / CONTACT" data-ar="07 / التواصل">07 / CONTACT</div><h2 data-en="Let's connect." data-ar="لنتواصل.">Let's connect.</h2><p data-en="I am interested in data analytics opportunities and projects where I can contribute through data and continue developing my skills." data-ar="أهتم بفرص ومشاريع تحليل البيانات التي أستطيع من خلالها توظيف مهاراتي ومواصلة تطويرها.">I am interested in data analytics opportunities and projects where I can contribute through data and continue developing my skills.</p><p><a id="emailAddress" href="mailto:Sarafaisalm7@outlook.com">Sarafaisalm7@outlook.com</a></p></div><a class="btn" id="emailButton" href="mailto:Sarafaisalm7@outlook.com" data-en="Email me ↗" data-ar="راسليني ↗">Email me ↗</a></div></section>
+<footer><span>© 2026 Sara Albedaiwi</span><span data-en="DATA ANALYST PORTFOLIO" data-ar="معرض أعمال محللة بيانات">DATA ANALYST PORTFOLIO</span></footer>
+</div></main>
+<script>
+const SUPABASE_URL='https://spgbhuinjvufmcqubwva.supabase.co';
+const SUPABASE_KEY='sb_publishable_IqW7Qu9MkGd43_K3UTOk7g_CeJ0tAjW';
+let lang=localStorage.getItem('portfolioLanguage')||'en';let db;let siteText={};
+const email='Sarafaisalm7@outlook.com';
+const seedExperiences=[
+{title_en:'Data Analysis Intern',title_ar:'متدربة تحليل بيانات',company_en:'Aja Space Information Technology',company_ar:'فضاء أجا لتقنية المعلومات',location_en:'Remote | Saudi Arabia',location_ar:'عن بُعد | المملكة العربية السعودية',date_en:'Feb 2026 – Sep 2026',date_ar:'فبراير 2026 – سبتمبر 2026',description_en:['Gained practical experience in data analysis using Python and Microsoft Excel.','Applied data analysis techniques to explore and interpret datasets.','Developed analytical and technical skills through practical data-related tasks.'],description_ar:['اكتسبت خبرة عملية في تحليل البيانات باستخدام Python وMicrosoft Excel.','طبّقت تقنيات تحليل البيانات لاستكشاف مجموعات البيانات وتفسيرها.','طوّرت مهاراتي التحليلية والتقنية من خلال مهام عملية متعلقة بالبيانات.']},
+{title_en:'Data Analyst',title_ar:'محللة بيانات',company_en:'Jadara Solutions',company_ar:'حلول جدارة لتقنية المعلومات',location_en:'',location_ar:'',date_en:'Jun 2024 – Present',date_ar:'يونيو 2024 – حتى الآن',description_en:['Analyze datasets using SQL, Microsoft Excel, and Power BI to identify trends and insights.','Prepare reports and visualizations to communicate analytical findings.','Use data analysis tools to support reporting and data-driven decision-making.'],description_ar:['تحليل مجموعات البيانات باستخدام SQL وMicrosoft Excel وPower BI لتحديد الاتجاهات واستخلاص الرؤى.','إعداد التقارير والتصورات المرئية لعرض نتائج التحليل بوضوح.','استخدام أدوات تحليل البيانات لدعم إعداد التقارير واتخاذ القرارات المبنية على البيانات.']},
+{title_en:'System Analyst',title_ar:'محللة نظم',company_en:'Ministry of Education',company_ar:'وزارة التعليم',location_en:'',location_ar:'',date_en:'Dec 2022 – Feb 2023',date_ar:'ديسمبر 2022 – فبراير 2023',description_en:['Analyzed the existing system to identify issues and improvement opportunities.','Identified problems in the administration system and supported troubleshooting efforts.','Designed a user interface to improve system usability and accessibility.'],description_ar:['تحليل النظام الحالي لتحديد المشكلات وفرص التحسين.','تحديد المشكلات في النظام الإداري ودعم جهود استكشاف الأخطاء ومعالجتها.','تصميم واجهة مستخدم لتحسين سهولة استخدام النظام وإمكانية الوصول إليه.']}
+];
+const seedCertificates=[
+['Data Visualization with Power BI','تصور البيانات باستخدام Power BI','Ministry of Communications and Information Technology of Saudi Arabia · March 2024','وزارة الاتصالات وتقنية المعلومات في المملكة العربية السعودية · مارس 2024'],
+['Foundations: Data, Everywhere','أساسيات البيانات في كل مكان','Google','Google'],
+['Ask Questions to Make Data-Driven Decisions','طرح الأسئلة لاتخاذ قرارات مبنية على البيانات','Google','Google'],
+['Prepare Data for Exploration','إعداد البيانات للاستكشاف','Google','Google'],
+['Process Data from Dirty to Clean','معالجة البيانات وتحويلها من غير نظيفة إلى نظيفة','Google','Google'],
+['Analyze Data to Answer Questions','تحليل البيانات للإجابة عن الأسئلة','Google','Google'],
+['Share Data Through the Art of Visualization','مشاركة البيانات من خلال فن التصور المرئي','Google','Google'],
+['Data Analysis with R Programming','تحليل البيانات باستخدام لغة R','Google','Google'],
+['Google Data Analytics Capstone: Complete a Case Study','المشروع الختامي لشهادة Google في تحليل البيانات: دراسة حالة متكاملة','Google','Google'],
+['SQL Server','SQL Server','Tuwaiq Academy','أكاديمية طويق · دورة تدريبية']
+].map(x=>({title_en:x[0],title_ar:x[1],issuer_en:x[2],issuer_ar:x[3],description_en:'',description_ar:''}));
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function tr(en,ar){return lang==='ar'?ar:en;}
+function applyLanguage(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en][data-ar]').forEach(el=>{el.textContent=el.dataset[lang];});document.getElementById('langBtn').textContent=lang==='en'?'العربية':'English';document.getElementById('heroIntro').textContent=lang==='ar'?(siteText.heroIntroAr||'أنا خريجة نظم معلومات ولدي اهتمام بتحليل البيانات. أستخدم أدوات تحليل البيانات وتصويرها بصريًا لاستكشاف المعلومات واكتشاف الأنماط وعرض النتائج المفيدة.'):(siteText.heroIntroEn||'I am an Information Systems graduate interested in data analytics. I use data analysis and visualization tools to explore information, identify patterns, and communicate useful findings.');document.getElementById('aboutText').textContent=lang==='ar'?(siteText.aboutTextAr||'أنا خريجة نظم معلومات ولدي اهتمام بمجال تحليل البيانات. أستمتع باستكشاف مجموعات البيانات واكتشاف الأنماط وعرض النتائج من خلال تصورات مرئية ولوحات معلومات واضحة. أستخدم Power BI وDAX وPython وSQL وExcel في مشاريعي العملية.'):(siteText.aboutTextEn||'I am an Information Systems graduate with an interest in data analytics. I enjoy exploring datasets, identifying patterns, and presenting findings through clear visualizations and dashboards. I use Power BI, DAX, Python, SQL, and Excel in practical projects.');document.getElementById('heroTitle').textContent=lang==='ar'?(siteText.heroTitleAr||'سارة البديوي'):(siteText.heroTitleEn||siteText.heroTitle||'Sara Albedaiwi');document.getElementById('heroRole').textContent=lang==='ar'?(siteText.heroRoleAr||'محللة بيانات'):(siteText.heroRoleEn||siteText.heroRole||'Data Analyst');renderExperiences(window.siteContent?.experiences||seedExperiences);renderCertificates(window.siteContent?.certifications||seedCertificates);}
+document.getElementById('langBtn').onclick=()=>{lang=lang==='en'?'ar':'en';localStorage.setItem('portfolioLanguage',lang);applyLanguage();if(db)loadProjects();};
+function renderExperiences(items){const el=document.getElementById('experienceList');el.innerHTML=(items||[]).map(x=>`<article class="experience"><div><b>${esc(tr(x.date_en,x.date_ar))}</b><div class="project-meta">${esc(tr(x.location_en,x.location_ar))}</div></div><div><h3>${esc(tr(x.title_en,x.title_ar))}</h3><p>${esc(tr(x.company_en,x.company_ar))}</p><ul>${(tr(x.description_en,x.description_ar)||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></article>`).join('');}
+function renderCertificates(items){document.getElementById('certificationList').innerHTML=(items||[]).map(x=>`<article class="about-note"><h3>${esc(tr(x.title_en,x.title_ar))}</h3><p class="sub">${esc(tr(x.issuer_en,x.issuer_ar))}</p>${tr(x.description_en,x.description_ar)?`<p>${esc(tr(x.description_en,x.description_ar))}</p>`:''}</article>`).join('');}
+function projectImage(path){return `${SUPABASE_URL}/storage/v1/object/public/project-images/${String(path||'').split('/').map(encodeURIComponent).join('/')}`;}
+async function loadProjects(){const box=document.getElementById('supabaseProjects');const {data:projects,error}=await db.from('projects').select('id,slug,title_en,title_ar,description_en,description_ar,tools_en,tools_ar,created_at').eq('is_published',true).order('created_at',{ascending:false});if(error){box.textContent=tr('Projects could not be loaded.','تعذر تحميل المشاريع.');return;}if(!projects?.length){box.textContent=tr('No published projects yet.','لا توجد مشاريع منشورة حاليًا.');return;}const ids=projects.map(p=>p.id);const {data:imgs}=await db.from('project_images').select('project_id,storage_path,alt_en,alt_ar,display_order').in('project_id',ids).order('display_order');const by={};(imgs||[]).forEach(i=>(by[i.project_id]||=[]).push(i));box.innerHTML=projects.map((p,i)=>{const title=tr(p.title_en,p.title_ar),desc=tr(p.description_en,p.description_ar),tools=tr(p.tools_en,p.tools_ar)||[];const im=(by[p.id]||[])[0];return `<article class="project"><a class="project-image" href="project.html?slug=${encodeURIComponent(p.slug)}">${im?`<img src="${projectImage(im.storage_path)}" alt="${esc(tr(im.alt_en,im.alt_ar)||title)}">`:`<div class="placeholder">${tr('No preview image','لا توجد صورة معاينة')}</div>`}</a><div class="project-body"><div class="project-meta">PROJECT ${String(i+1).padStart(2,'0')}</div><a class="project-link" href="project.html?slug=${encodeURIComponent(p.slug)}"><h3>${esc(title)}</h3></a><p>${esc(desc)}</p><div class="project-tools">${esc(Array.isArray(tools)?tools.join(' · '):tools)}</div></div></article>`}).join('');}
+async function loadSite(){const {data,error}=await db.from('site_content').select('content').eq('id',1).maybeSingle();const c=data?.content||{};window.siteContent={...c,experiences:Array.isArray(c.experiences)&&c.experiences.length?c.experiences:seedExperiences,certifications:Array.isArray(c.certifications)&&c.certifications.length?c.certifications:seedCertificates};const t=c.text||{};siteText=t;const savedMail=String(t.email||'').trim();const mail=(!savedMail||/add your professional email address/i.test(savedMail))?email:savedMail;document.getElementById('emailAddress').textContent=mail;document.getElementById('emailAddress').href='mailto:'+mail;document.getElementById('emailButton').href='mailto:'+mail;Object.entries(c.theme||{}).forEach(([k,v])=>{if(/^#[0-9a-f]{6}$/i.test(v))document.documentElement.style.setProperty(k,v);});applyLanguage();}
+const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';script.onload=async()=>{db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);await loadSite();await loadProjects();db.channel('portfolio-public-content').on('postgres_changes',{event:'*',schema:'public',table:'site_content',filter:'id=eq.1'},()=>loadSite()).subscribe();};script.onerror=()=>{document.getElementById('supabaseProjects').textContent=tr('Unable to connect to the projects service.','تعذر الاتصال بخدمة المشاريع.');};document.head.appendChild(script);
+</script></body>
+</html>
